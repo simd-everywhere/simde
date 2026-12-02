@@ -137,6 +137,9 @@ simde_vqrdmulhq_s16(simde_int16x8_t a, simde_int16x8_t b) {
       __m128i rounded = __lsx_vadd_h(base, carry);
       r_.m128i = __lsx_vbitsel_v(rounded, __lsx_vreplgr2vr_h(INT16_MAX),
         __lsx_vseq_h(rounded, __lsx_vreplgr2vr_h(INT16_MIN)));
+    #elif defined(SIMDE_WASM_SIMD128_NATIVE)
+      /* sat((a * b + 0x4000) >> 15) equals vqrdmulh's sat((2 * a * b + 0x8000) >> 16). */
+      r_.v128 = wasm_i16x8_q15mulr_sat(a_.v128, b_.v128);
     #elif defined(SIMDE_ARM_NEON_A32V7_NATIVE)
       r_.neon_i16 = vqrdmulhq_s16(a_.neon_i16, b_.neon_i16);
     #else
