@@ -859,18 +859,19 @@ simde_vcvtq_u32_f32(simde_float32x4_t a) {
       #if defined(SIMDE_X86_AVX512VL_NATIVE)
         r_.m128i = _mm_cvttps_epu32(a_.m128);
       #else
-        __m128 first_oob_high = _mm_set1_ps(SIMDE_FLOAT32_C(4294967296.0));
+        /* _mm_cvttps_epi32 is signed: a lane at or above 2^31 is converted less 2^31, and its top bit set back. */
+        __m128 two_pow_31 = _mm_set1_ps(SIMDE_FLOAT32_C(2147483648.0));
         __m128 neg_zero_if_too_high =
           _mm_castsi128_ps(
             _mm_slli_epi32(
-              _mm_castps_si128(_mm_cmple_ps(first_oob_high, a_.m128)),
+              _mm_castps_si128(_mm_cmple_ps(two_pow_31, a_.m128)),
               31
             )
           );
         r_.m128i =
           _mm_xor_si128(
             _mm_cvttps_epi32(
-              _mm_sub_ps(a_.m128, _mm_and_ps(neg_zero_if_too_high, first_oob_high))
+              _mm_sub_ps(a_.m128, _mm_and_ps(_mm_cmple_ps(two_pow_31, a_.m128), two_pow_31))
             ),
             _mm_castps_si128(neg_zero_if_too_high)
           );
@@ -1037,15 +1038,16 @@ simde_vcvtq_u64_f64(simde_float64x2_t a) {
       #if defined(SIMDE_X86_AVX512DQ_NATIVE) && defined(SIMDE_X86_AVX512VL_NATIVE)
         r_.m128i = _mm_cvttpd_epu64(a_.m128d);
       #else
-        __m128d first_oob_high = _mm_set1_pd(SIMDE_FLOAT64_C(18446744073709551616.0));
+        /* _mm_cvttsd_si64 is signed: a lane at or above 2^63 is converted less 2^63, and its top bit set back. */
+        __m128d two_pow_63 = _mm_set1_pd(SIMDE_FLOAT64_C(9223372036854775808.0));
         __m128d neg_zero_if_too_high =
           _mm_castsi128_pd(
             _mm_slli_epi64(
-              _mm_castpd_si128(_mm_cmple_pd(first_oob_high, a_.m128d)),
+              _mm_castpd_si128(_mm_cmple_pd(two_pow_63, a_.m128d)),
               63
             )
           );
-        __m128d tmp = _mm_sub_pd(a_.m128d, _mm_and_pd(neg_zero_if_too_high, first_oob_high));
+        __m128d tmp = _mm_sub_pd(a_.m128d, _mm_and_pd(_mm_cmple_pd(two_pow_63, a_.m128d), two_pow_63));
         r_.m128i =
           _mm_xor_si128(
             _mm_set_epi64x(
