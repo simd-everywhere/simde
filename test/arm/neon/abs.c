@@ -800,6 +800,53 @@ test_simde_vabsq_s64 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
+/* FPAbs clears the sign bit and touches nothing else: -0 gives +0, a negative NaN its positive payload, -inf +inf,
+ * and a negative denormal its magnitude (it is not flushed: VABS is not arithmetic). The value tables above cannot see
+ * a sign of zero or a NaN, so these compare bits. */
+static int
+test_simde_vabs_f32_sign_bit (SIMDE_MUNIT_TEST_ARGS) {
+  static const uint32_t a[] = { UINT32_C(0x80000000), UINT32_C(0xFFC00001), UINT32_C(0xFF800000), UINT32_C(0x800116C2) };
+  for (size_t i = 0 ; i < (sizeof(a) / sizeof(a[0])) ; i += 2) {
+    simde_float32 in[2], out[2];
+    uint32_t r[2];
+    simde_memcpy(in, &(a[i]), sizeof(in));
+    simde_vst1_f32(out, simde_vabs_f32(simde_vld1_f32(in)));
+    simde_memcpy(r, out, sizeof(r));
+    simde_assert_equal_u32(r[0], a[i] & UINT32_C(0x7FFFFFFF));
+    simde_assert_equal_u32(r[1], a[i + 1] & UINT32_C(0x7FFFFFFF));
+  }
+  return 0;
+}
+
+static int
+test_simde_vabs_f64_sign_bit (SIMDE_MUNIT_TEST_ARGS) {
+  static const uint64_t a[] = { UINT64_C(0x8000000000000000), UINT64_C(0xFFF8000000000001),
+                                UINT64_C(0xFFF0000000000000), UINT64_C(0x8000000000000123) };
+  for (size_t i = 0 ; i < (sizeof(a) / sizeof(a[0])) ; i++) {
+    simde_float64 in, out;
+    uint64_t r;
+    simde_memcpy(&in, &(a[i]), sizeof(in));
+    simde_vst1_f64(&out, simde_vabs_f64(simde_vld1_f64(&in)));
+    simde_memcpy(&r, &out, sizeof(r));
+    simde_assert_equal_u64(r, a[i] & UINT64_C(0x7FFFFFFFFFFFFFFF));
+  }
+  return 0;
+}
+
+static int
+test_simde_vabs_f16_sign_bit (SIMDE_MUNIT_TEST_ARGS) {
+  static const uint16_t a[] = { UINT16_C(0x8000), UINT16_C(0xFE01), UINT16_C(0xFC00), UINT16_C(0x8001) };
+  simde_float16_t in[4], out[4];
+  for (size_t i = 0 ; i < 4 ; i++) {
+    in[i] = simde_uint16_as_float16(a[i]);
+  }
+  simde_vst1_f16(out, simde_vabs_f16(simde_vld1_f16(in)));
+  for (size_t i = 0 ; i < 4 ; i++) {
+    simde_assert_equal_u16(simde_float16_as_uint16(out[i]), HEDLEY_STATIC_CAST(uint16_t, a[i] & UINT16_C(0x7FFF)));
+  }
+  return 0;
+}
+
 SIMDE_TEST_FUNC_LIST_BEGIN
 SIMDE_TEST_FUNC_LIST_ENTRY(vabsh_f16)
 SIMDE_TEST_FUNC_LIST_ENTRY(vabsd_s64)
@@ -807,6 +854,9 @@ SIMDE_TEST_FUNC_LIST_ENTRY(vabsd_s64)
 SIMDE_TEST_FUNC_LIST_ENTRY(vabs_f16)
 SIMDE_TEST_FUNC_LIST_ENTRY(vabs_f32)
 SIMDE_TEST_FUNC_LIST_ENTRY(vabs_f64)
+SIMDE_TEST_FUNC_LIST_ENTRY(vabs_f16_sign_bit)
+SIMDE_TEST_FUNC_LIST_ENTRY(vabs_f32_sign_bit)
+SIMDE_TEST_FUNC_LIST_ENTRY(vabs_f64_sign_bit)
 SIMDE_TEST_FUNC_LIST_ENTRY(vabs_s8)
 SIMDE_TEST_FUNC_LIST_ENTRY(vabs_s16)
 SIMDE_TEST_FUNC_LIST_ENTRY(vabs_s32)

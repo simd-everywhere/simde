@@ -56,9 +56,8 @@ simde_vabsh_f16(simde_float16_t a) {
   #if defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARM_NEON_FP16)
     return vabsh_f16(a);
   #else
-    simde_float32_t a_ = simde_float16_to_float32(a);
-
-    return (a_ >= 0.0f) ? simde_float16_from_float32(a_) : simde_float16_from_float32(-a_);
+    /* The sign bit cleared, as FPAbs does: exact for -0, a NaN and a denormal. */
+    return simde_uint16_as_float16(HEDLEY_STATIC_CAST(uint16_t, simde_float16_as_uint16(a) & UINT16_C(0x7FFF)));
   #endif
 }
 #if defined(SIMDE_ARM_NEON_A32V8_ENABLE_NATIVE_ALIASES) || (defined(SIMDE_ENABLE_NATIVE_ALIASES) && \
@@ -110,7 +109,7 @@ simde_vabs_f32(simde_float32x2_t a) {
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
-        r_.values[i] = a_.values[i] < 0 ? -a_.values[i] : a_.values[i];
+        r_.values[i] = simde_math_fabsf(a_.values[i]);
       }
     #endif
 
@@ -137,7 +136,7 @@ simde_vabs_f64(simde_float64x1_t a) {
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
-        r_.values[i] = a_.values[i] < 0 ? -a_.values[i] : a_.values[i];
+        r_.values[i] = simde_math_fabs(a_.values[i]);
       }
     #endif
 
