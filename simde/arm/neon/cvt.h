@@ -859,21 +859,17 @@ simde_vcvtq_u32_f32(simde_float32x4_t a) {
       #if defined(SIMDE_X86_AVX512VL_NATIVE)
         r_.m128i = _mm_cvttps_epu32(a_.m128);
       #else
-        /* _mm_cvttps_epi32 is signed: a lane at or above 2^31 is converted less 2^31, and its top bit set back. */
+        /* _mm_cvttps_epi32 is signed: a lane at or above 2^31 is converted less 2^31, and its top bit set back.
+         * NEON_2_SSE does the same with two conversions and an add instead of the xor:
+         * https://github.com/intel/ARM_NEON_2_x86_SSE/blob/8d623bb834cbd65b22dfe352800490223d78d32c/NEON_2_SSE.h#L12961 */
         __m128 two_pow_31 = _mm_set1_ps(SIMDE_FLOAT32_C(2147483648.0));
-        __m128 neg_zero_if_too_high =
-          _mm_castsi128_ps(
-            _mm_slli_epi32(
-              _mm_castps_si128(_mm_cmple_ps(two_pow_31, a_.m128)),
-              31
-            )
-          );
+        __m128i high = _mm_castps_si128(_mm_cmple_ps(two_pow_31, a_.m128));
         r_.m128i =
           _mm_xor_si128(
             _mm_cvttps_epi32(
-              _mm_sub_ps(a_.m128, _mm_and_ps(_mm_cmple_ps(two_pow_31, a_.m128), two_pow_31))
+              _mm_sub_ps(a_.m128, _mm_and_ps(_mm_castsi128_ps(high), two_pow_31))
             ),
-            _mm_castps_si128(neg_zero_if_too_high)
+            _mm_slli_epi32(high, 31)
           );
       #endif
 
@@ -1040,21 +1036,15 @@ simde_vcvtq_u64_f64(simde_float64x2_t a) {
       #else
         /* _mm_cvttsd_si64 is signed: a lane at or above 2^63 is converted less 2^63, and its top bit set back. */
         __m128d two_pow_63 = _mm_set1_pd(SIMDE_FLOAT64_C(9223372036854775808.0));
-        __m128d neg_zero_if_too_high =
-          _mm_castsi128_pd(
-            _mm_slli_epi64(
-              _mm_castpd_si128(_mm_cmple_pd(two_pow_63, a_.m128d)),
-              63
-            )
-          );
-        __m128d tmp = _mm_sub_pd(a_.m128d, _mm_and_pd(_mm_cmple_pd(two_pow_63, a_.m128d), two_pow_63));
+        __m128i high = _mm_castpd_si128(_mm_cmple_pd(two_pow_63, a_.m128d));
+        __m128d tmp = _mm_sub_pd(a_.m128d, _mm_and_pd(_mm_castsi128_pd(high), two_pow_63));
         r_.m128i =
           _mm_xor_si128(
             _mm_set_epi64x(
               _mm_cvttsd_si64(_mm_unpackhi_pd(tmp, tmp)),
               _mm_cvttsd_si64(tmp)
             ),
-            _mm_castpd_si128(neg_zero_if_too_high)
+            _mm_slli_epi64(high, 63)
           );
       #endif
 
