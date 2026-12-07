@@ -790,7 +790,7 @@
   #define SIMDE_ARM_NEON_FP16
 #endif
 
-#if defined(SIMDE_ARCH_ARM_NEON_BF16)
+#if defined(SIMDE_ARCH_ARM_NEON_BF16) && (!defined(HEDLEY_GCC_VERSION) || HEDLEY_GCC_VERSION_CHECK(13,0,0))
   #define SIMDE_ARM_NEON_BF16
 #endif
 
