@@ -2061,6 +2061,9 @@ test_simde_vcvtq_f64_u64 (SIMDE_MUNIT_TEST_ARGS) {
 }
 
 
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 static int
 test_simde_vcvt_f16_f32 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1
@@ -2102,6 +2105,55 @@ test_simde_vcvt_f16_f32 (SIMDE_MUNIT_TEST_ARGS) {
 
     simde_test_arm_neon_write_f32x4(2, a, SIMDE_TEST_VEC_POS_FIRST);
     simde_test_arm_neon_write_f16x4(2, r, SIMDE_TEST_VEC_POS_LAST);
+  }
+  return 1;
+#endif
+}
+
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
+static int
+test_simde_vcvt_f32_f16 (SIMDE_MUNIT_TEST_ARGS) {
+#if 1
+  struct {
+    simde_float16_t a[4];
+    simde_float32_t r[4];
+  } test_vec[] = {
+    { { SIMDE_FLOAT16_VALUE(   886.00), SIMDE_FLOAT16_VALUE(   719.50), SIMDE_FLOAT16_VALUE(  -307.50), SIMDE_FLOAT16_VALUE(   961.50) },
+      { SIMDE_FLOAT32_C(   886.00), SIMDE_FLOAT32_C(   719.50), SIMDE_FLOAT32_C(  -307.50), SIMDE_FLOAT32_C(   961.50) } },
+    { { SIMDE_FLOAT16_VALUE(  -367.00), SIMDE_FLOAT16_VALUE(  -960.50), SIMDE_FLOAT16_VALUE(  -572.00), SIMDE_FLOAT16_VALUE(   550.50) },
+      { SIMDE_FLOAT32_C(  -367.00), SIMDE_FLOAT32_C(  -960.50), SIMDE_FLOAT32_C(  -572.00), SIMDE_FLOAT32_C(   550.50) } },
+    { { SIMDE_FLOAT16_VALUE(    28.45), SIMDE_FLOAT16_VALUE(  -566.50), SIMDE_FLOAT16_VALUE(   403.50), SIMDE_FLOAT16_VALUE(  -295.00) },
+      { SIMDE_FLOAT32_C(    28.45), SIMDE_FLOAT32_C(  -566.50), SIMDE_FLOAT32_C(   403.50), SIMDE_FLOAT32_C(  -295.00) } },
+    { { SIMDE_FLOAT16_VALUE(  -143.88), SIMDE_FLOAT16_VALUE(   730.50), SIMDE_FLOAT16_VALUE(  -871.50), SIMDE_FLOAT16_VALUE(  -143.75) },
+      { SIMDE_FLOAT32_C(  -143.88), SIMDE_FLOAT32_C(   730.50), SIMDE_FLOAT32_C(  -871.50), SIMDE_FLOAT32_C(  -143.75) } },
+    { { SIMDE_FLOAT16_VALUE(   172.50), SIMDE_FLOAT16_VALUE(  -133.00), SIMDE_FLOAT16_VALUE(   664.50), SIMDE_FLOAT16_VALUE(  -883.00) },
+      { SIMDE_FLOAT32_C(   172.50), SIMDE_FLOAT32_C(  -133.00), SIMDE_FLOAT32_C(   664.50), SIMDE_FLOAT32_C(  -883.00) } },
+    { { SIMDE_FLOAT16_VALUE(   -58.84), SIMDE_FLOAT16_VALUE(    76.94), SIMDE_FLOAT16_VALUE(  -989.00), SIMDE_FLOAT16_VALUE(   924.00) },
+      { SIMDE_FLOAT32_C(   -58.84), SIMDE_FLOAT32_C(    76.94), SIMDE_FLOAT32_C(  -989.00), SIMDE_FLOAT32_C(   924.00) } },
+    { { SIMDE_FLOAT16_VALUE(  -343.25), SIMDE_FLOAT16_VALUE(   269.75), SIMDE_FLOAT16_VALUE(   308.25), SIMDE_FLOAT16_VALUE(  -833.00) },
+      { SIMDE_FLOAT32_C(  -343.25), SIMDE_FLOAT32_C(   269.75), SIMDE_FLOAT32_C(   308.25), SIMDE_FLOAT32_C(  -833.00) } },
+    { { SIMDE_FLOAT16_VALUE(  -408.50), SIMDE_FLOAT16_VALUE(  -201.00), SIMDE_FLOAT16_VALUE(   771.00), SIMDE_FLOAT16_VALUE(  -522.50) },
+      { SIMDE_FLOAT32_C(  -408.50), SIMDE_FLOAT32_C(  -201.00), SIMDE_FLOAT32_C(   771.00), SIMDE_FLOAT32_C(  -522.50) } },
+  };
+
+  for (size_t i = 0 ; i < (sizeof(test_vec) / sizeof(test_vec[0])) ; i++) {
+    simde_float16x4_t a = simde_vld1_f16(test_vec[i].a);
+    simde_float32x4_t r = simde_vcvt_f32_f16(a);
+
+    simde_test_arm_neon_assert_equal_f32x4(r, simde_vld1q_f32(test_vec[i].r), 1);
+  }
+
+  return 0;
+#else
+  fputc('\n', stdout);
+  for (int i = 0 ; i < 8 ; i++) {
+    simde_float16x4_t a = simde_test_arm_neon_random_f16x4(SIMDE_FLOAT16_C(-1000.0), SIMDE_FLOAT16_C(1000.0));
+    simde_float32x4_t r = simde_vcvt_f32_f16(a);
+
+    simde_test_arm_neon_write_f16x4(2, a, SIMDE_TEST_VEC_POS_FIRST);
+    simde_test_arm_neon_write_f32x4(2, r, SIMDE_TEST_VEC_POS_LAST);
   }
   return 1;
 #endif
@@ -4167,6 +4219,7 @@ SIMDE_TEST_FUNC_LIST_ENTRY(vcvtq_f32_u32)
 SIMDE_TEST_FUNC_LIST_ENTRY(vcvtq_f64_u64)
 
 SIMDE_TEST_FUNC_LIST_ENTRY(vcvt_f16_f32)
+SIMDE_TEST_FUNC_LIST_ENTRY(vcvt_f32_f16)
 SIMDE_TEST_FUNC_LIST_ENTRY(vcvt_f32_f64)
 SIMDE_TEST_FUNC_LIST_ENTRY(vcvt_f64_f32)
 
