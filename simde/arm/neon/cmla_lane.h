@@ -42,6 +42,9 @@ SIMDE_DISABLE_UNWANTED_DIAGNOSTICS
 SIMDE_BEGIN_DECLS_
 
 SIMDE_FUNCTION_ATTRIBUTES
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 simde_float16x4_t simde_vcmla_lane_f16(simde_float16x4_t r, simde_float16x4_t a, simde_float16x4_t b, const int lane)
     SIMDE_REQUIRE_CONSTANT_RANGE(lane, 0, 1)
 {
@@ -125,6 +128,9 @@ simde_float32x2_t simde_vcmla_lane_f32(simde_float32x2_t r, simde_float32x2_t a,
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 simde_float16x8_t simde_vcmlaq_lane_f16(simde_float16x8_t r, simde_float16x8_t a, simde_float16x4_t b, const int lane)
     SIMDE_REQUIRE_CONSTANT_RANGE(lane, 0, 1)
 {
@@ -215,6 +221,9 @@ simde_float32x4_t simde_vcmlaq_lane_f32(simde_float32x4_t r, simde_float32x4_t a
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 simde_float16x4_t simde_vcmla_laneq_f16(simde_float16x4_t r, simde_float16x4_t a, simde_float16x8_t b, const int lane)
     SIMDE_REQUIRE_CONSTANT_RANGE(lane, 0, 1)
 {
@@ -296,6 +305,9 @@ simde_float32x2_t simde_vcmla_laneq_f32(simde_float32x2_t r, simde_float32x2_t a
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 simde_float16x8_t simde_vcmlaq_laneq_f16(simde_float16x8_t r, simde_float16x8_t a, simde_float16x8_t b, const int lane)
     SIMDE_REQUIRE_CONSTANT_RANGE(lane, 0, 3)
 {

@@ -29,6 +29,9 @@
 #include "test-neon.h"
 #include <simde/arm/neon/cadd_rot270.h>
 
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 static int
 test_simde_vcadd_rot270_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1
@@ -86,6 +89,9 @@ test_simde_vcadd_rot270_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 static int
 test_simde_vcaddq_rot270_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1

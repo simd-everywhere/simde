@@ -39,6 +39,9 @@ _Pragma("clang diagnostic ignored \"-Wimplicit-float-conversion\"")
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 simde_float16x4_t simde_vcadd_rot90_f16(simde_float16x4_t a, simde_float16x4_t b)
 {
   #if defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARM_NEON_FP16) && defined(SIMDE_ARCH_ARM_COMPLEX) && \
@@ -77,6 +80,9 @@ simde_float16x4_t simde_vcadd_rot90_f16(simde_float16x4_t a, simde_float16x4_t b
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 simde_float16x8_t simde_vcaddq_rot90_f16(simde_float16x8_t a, simde_float16x8_t b)
 {
   #if defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARM_NEON_FP16) && defined(SIMDE_ARCH_ARM_COMPLEX) && \

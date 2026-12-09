@@ -36,6 +36,9 @@
 #include <simde/arm/neon/ld1.h>
 #include <simde/arm/neon/cmla_rot180_lane.h>
 
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 static int
 test_simde_vcmla_rot180_lane_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1
@@ -211,6 +214,9 @@ test_simde_vcmla_rot180_lane_f32 (SIMDE_MUNIT_TEST_ARGS) {
 }
 
 
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 static int
 test_simde_vcmla_rot180_laneq_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1
@@ -407,6 +413,9 @@ test_simde_vcmla_rot180_laneq_f32 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 static int
 test_simde_vcmlaq_rot180_lane_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1
@@ -605,6 +614,9 @@ test_simde_vcmlaq_rot180_lane_f32 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+__attribute__((target("+nobf16")))
+#endif
 static int
 test_simde_vcmlaq_rot180_laneq_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1

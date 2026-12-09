@@ -1107,6 +1107,9 @@ HEDLEY_DIAGNOSTIC_POP
 #      define SIMDE_BUG_CLANG_48257  // https://github.com/llvm/llvm-project/issues/47601
 #      define SIMDE_BUG_CLANG_71362  // https://github.com/llvm/llvm-project/issues/71362
 #      define SIMDE_BUG_CLANG_71365  // https://github.com/llvm/llvm-project/issues/71365
+#      if !SIMDE_DETECT_CLANG_VERSION_CHECK(20,1,0)
+#        define SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16
+#      endif
 #      if !SIMDE_DETECT_CLANG_VERSION_CHECK(19,0,0)
 #        define SIMDE_BUG_CLANG_71751
 #      endif
