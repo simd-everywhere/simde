@@ -296,6 +296,10 @@ simde_vdup_n_u16(uint16_t value) {
 
 SIMDE_FUNCTION_ATTRIBUTES
 simde_uint32x2_t
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V7_NATIVE))
+__attribute__((target("+nobf16")))
+#endif
 simde_vdup_n_u32(uint32_t value) {
   #if defined(SIMDE_ARM_NEON_A32V7_NATIVE)
     return vdup_n_u32(value);
