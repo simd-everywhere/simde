@@ -36,7 +36,9 @@
 #include <simde/arm/neon/ld1.h>
 #include <simde/arm/neon/cmla_rot90_lane.h>
 
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 static int
@@ -215,8 +217,9 @@ test_simde_vcmla_rot90_lane_f32 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
-
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 static int
@@ -415,7 +418,9 @@ test_simde_vcmla_rot90_laneq_f32 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 static int
@@ -617,7 +622,9 @@ test_simde_vcmlaq_rot90_lane_f32 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 static int

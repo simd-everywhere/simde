@@ -5,7 +5,7 @@ ar = 'llvm-ar-17'
 strip = 'llvm-strip-17'
 objcopy = 'llvm-objcopy-17'
 ld = 'llvm-ld-17'
-exe_wrapper = ['qemu-aarch64-static', '-L', '/usr/aarch64-linux-gnu']
+exe_wrapper = ['qemu-aarch64', '-L', '/usr/aarch64-linux-gnu']
 
 [built-in options]
 c_args = ['--target=aarch64-linux-gnu', '-march=armv9.4-a+crypto+sha3+sm4', '-Wextra', '-isystem=/usr/aarch64-linux-gnu/include', '-Weverything', '-fno-lax-vector-conversions', '-Werror', '-Wno-unsafe-buffer-usage', '-Wno-switch-default']

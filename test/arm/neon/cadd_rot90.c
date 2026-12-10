@@ -30,7 +30,9 @@
 #include "test-neon.h"
 #include <simde/arm/neon/cadd_rot90.h>
 
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARM_NEON_FP16) && defined(SIMDE_ARCH_ARM_COMPLEX) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 static int
@@ -91,7 +93,9 @@ test_simde_vcadd_rot90_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARM_NEON_FP16) && defined(SIMDE_ARCH_ARM_COMPLEX) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 static int

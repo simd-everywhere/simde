@@ -2061,7 +2061,8 @@ test_simde_vcvtq_f64_u64 (SIMDE_MUNIT_TEST_ARGS) {
 }
 
 
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !(\
+  defined(SIMDE_ARM_NEON_A32V7_NATIVE) && defined(SIMDE_ARM_NEON_FP16))
 __attribute__((target("+nobf16")))
 #endif
 static int
@@ -2110,9 +2111,6 @@ test_simde_vcvt_f16_f32 (SIMDE_MUNIT_TEST_ARGS) {
 #endif
 }
 
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
-__attribute__((target("+nobf16")))
-#endif
 static int
 test_simde_vcvt_f32_f16 (SIMDE_MUNIT_TEST_ARGS) {
 #if 1
