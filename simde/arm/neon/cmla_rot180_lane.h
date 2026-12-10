@@ -42,7 +42,9 @@ SIMDE_DISABLE_UNWANTED_DIAGNOSTICS
 SIMDE_BEGIN_DECLS_
 
 SIMDE_FUNCTION_ATTRIBUTES
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 simde_float16x4_t
@@ -137,7 +139,9 @@ simde_vcmla_rot180_lane_f32(simde_float32x2_t r, simde_float32x2_t a, simde_floa
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 simde_float16x8_t
@@ -239,7 +243,9 @@ simde_vcmlaq_rot180_lane_f32(simde_float32x4_t r, simde_float32x4_t a, simde_flo
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 simde_float16x4_t
@@ -331,7 +337,9 @@ simde_vcmla_rot180_laneq_f32(simde_float32x2_t r, simde_float32x2_t a, simde_flo
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_COMPLEX) && defined(SIMDE_ARM_NEON_FP16) && \
+  (!defined(__clang__) || SIMDE_DETECT_CLANG_VERSION_CHECK(12, 0, 0)))
 __attribute__((target("+nobf16")))
 #endif
 simde_float16x8_t

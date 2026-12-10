@@ -36,7 +36,8 @@ SIMDE_DISABLE_UNWANTED_DIAGNOSTICS
 SIMDE_BEGIN_DECLS_
 
 SIMDE_FUNCTION_ATTRIBUTES
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !(\
+  defined(SIMDE_ARM_NEON_A32V7_NATIVE) && defined(SIMDE_ARM_NEON_FP16))
 __attribute__((target("+nobf16")))
 #endif
 simde_float16x4_t
@@ -68,7 +69,8 @@ simde_vcvt_f16_f32(simde_float32x4_t a) {
 #endif
 
 SIMDE_FUNCTION_ATTRIBUTES
-#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16)
+#if defined(SIMDE_BUG_CLANG_BROKEN_BF16_FOR_FP16) && !( \
+  defined(SIMDE_ARM_NEON_A32V7_NATIVE) && defined(SIMDE_ARM_NEON_FP16))
 __attribute__((target("+nobf16")))
 #endif
 simde_float32x4_t
