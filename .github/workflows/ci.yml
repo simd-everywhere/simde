@@ -989,12 +989,13 @@ jobs:
       with:
         key: ${{ github.job }}-${{ matrix.os }}-${{ matrix.xcode }}
         verbose: 2
+        install: binary
     - name: Python install bug workaround # https://github.com/actions/setup-python/issues/577
       run: |
           find /usr/local/bin -type l -exec sh -c 'readlink -f "$1" \
           | grep -q ^/Library/Frameworks/Python.framework/Versions/' _ {} \; -exec rm -v {} \;
-    - name: Install Homebrew Dependencies
-      run: brew install meson ninja
+    - name: Install meson
+      run: pipx install meson==1.3.2
     - name: Configure
       run: meson setup build || (cat build/meson-logs/meson-log.txt ; false)
     - name: Build
