@@ -28,9 +28,10 @@ RUN \
   apt-get install -yq --no-install-recommends \
     git build-essential vim \
     ccache ninja-build \
+    '^g(cc|\+\+)-[0-9\.]+$' \
     '^clang-[0-9\.]+$' \
     '^llvm-[0-9\.]+$' \
-    '^g(cc|\+\+)-[0-9\.]+$' \
+    '^lld-[0-9\.]+$' \
     gdb valgrind \
     binfmt-support qemu-user-static \
     creduce screen htop parallel nano rsync strace \
