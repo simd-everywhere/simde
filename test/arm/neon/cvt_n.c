@@ -1867,22 +1867,32 @@ test_simde_vcvt_n_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
     simde_float32 a[2];
     int32_t r3[2];
     int32_t r10[2];
+    int32_t r15[2];
     int32_t r16[2];
     int32_t r23[2];
     int32_t r32[2];
   } test_vec[] = {
-    { { SIMDE_FLOAT32_C(-733.4), SIMDE_FLOAT32_C(-808.5)  },
-      { -INT32_C(5867), -INT32_C(6468)  },
-      { -INT32_C(751001), -INT32_C(827904)  },
-      { -INT32_C(48064104), -INT32_C(52985856)  },
-      { INT32_MIN, INT32_MIN  },
-      { INT32_MIN, INT32_MIN  } },
+    { { SIMDE_FLOAT32_C(-733.4), SIMDE_FLOAT32_C(-808.5) },
+      { -INT32_C(5867), -INT32_C(6468) },
+      { -INT32_C(751001), -INT32_C(827904) },
+      { -INT32_C(24032052), -INT32_C(26492928) },
+      { -INT32_C(48064104), -INT32_C(52985856) },
+      { INT32_MIN, INT32_MIN },
+      { INT32_MIN, INT32_MIN } },
+    { { SIMDE_FLOAT32_C(65536.), SIMDE_FLOAT32_C(-65536.) }, // this element is only tested if !defined(SIMDE_FAST_CONVERSION_RANGE)
+      { INT32_C(524288),  -INT32_C(524288) },
+      { INT32_C(67108864),  -INT32_C(67108864) },
+      { INT32_MAX,  INT32_MIN },
+      { INT32_MAX,  INT32_MIN },
+      { INT32_MAX,  INT32_MIN },
+      { INT32_MAX,  INT32_MIN } },
   };
 
   for (size_t i = 0 ; i < (sizeof(test_vec) / sizeof(test_vec[0])) ; i++) {
     simde_float32x2_t a = simde_vld1_f32(test_vec[i].a);
     simde_int32x2_t r3 = simde_vcvt_n_s32_f32(a, 3);
     simde_int32x2_t r10 = simde_vcvt_n_s32_f32(a, 10);
+    simde_int32x2_t r15 = simde_vcvt_n_s32_f32(a, 15);
     simde_int32x2_t r16 = simde_vcvt_n_s32_f32(a, 16);
     #if !defined(SIMDE_FAST_CONVERSION_RANGE)
       simde_int32x2_t r23 = simde_vcvt_n_s32_f32(a, 23);
@@ -1891,13 +1901,19 @@ test_simde_vcvt_n_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
 
     simde_test_arm_neon_assert_equal_i32x2(r3, simde_vld1_s32(test_vec[i].r3));
     simde_test_arm_neon_assert_equal_i32x2(r10, simde_vld1_s32(test_vec[i].r10));
-    simde_test_arm_neon_assert_equal_i32x2(r16, simde_vld1_s32(test_vec[i].r16));
+    #if defined(SIMDE_FAST_CONVERSION_RANGE)
+      if(i == 0) {
+    #endif
+        simde_test_arm_neon_assert_equal_i32x2(r15, simde_vld1_s32(test_vec[i].r15));
+        simde_test_arm_neon_assert_equal_i32x2(r16, simde_vld1_s32(test_vec[i].r16));
+    #if defined(SIMDE_FAST_CONVERSION_RANGE)
+      }
+    #endif
     #if !defined(SIMDE_FAST_CONVERSION_RANGE)
       simde_test_arm_neon_assert_equal_i32x2(r23, simde_vld1_s32(test_vec[i].r23));
       simde_test_arm_neon_assert_equal_i32x2(r32, simde_vld1_s32(test_vec[i].r32));
     #endif
   }
-
   return 0;
 
 #else
@@ -2262,6 +2278,7 @@ test_simde_vcvtq_n_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
     simde_float32 a[4];
     int32_t r3[4];
     int32_t r10[4];
+    int32_t r15[4];
     int32_t r16[4];
     int32_t r23[4];
     int32_t r32[4];
@@ -2269,15 +2286,26 @@ test_simde_vcvtq_n_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
     { { SIMDE_FLOAT32_C(422.6), SIMDE_FLOAT32_C(749.1), SIMDE_FLOAT32_C(-101.2), SIMDE_FLOAT32_C(-5.7)  },
       { INT32_C(3380), INT32_C(5992), -INT32_C(809), -INT32_C(45)  },
       { INT32_C(432742), INT32_C(767078), -INT32_C(103628), -INT32_C(5836)  },
+      { INT32_C(13847757), INT32_C(24546508), -INT32_C(3316121), -INT32_C(186777) },
       { INT32_C(27695514), INT32_C(49093016), -INT32_C(6632243), -INT32_C(373555)  },
       { INT32_MAX, INT32_MAX, -INT32_C(848927104), -INT32_C(47815064)  },
       { INT32_MAX, INT32_MAX, INT32_MIN, INT32_MIN  } },
+#if !defined(SIMDE_FAST_CONVERSION_RANGE)
+   { { SIMDE_FLOAT32_C(32768.), SIMDE_FLOAT32_C(65534.), SIMDE_FLOAT32_C(65535.), SIMDE_FLOAT32_C(65536.) },
+     { INT32_C(262144), INT32_C(524272), INT32_C(524280), INT32_C(524288) },
+     { INT32_C(33554432), INT32_C(67106816), INT32_C(67107840), INT32_C(67108864) },
+     { INT32_C(1073741824),  INT32_C(2147418112),  INT32_C(2147450880), INT32_MAX },
+     { INT32_MAX, INT32_MAX, INT32_MAX, INT32_MAX },
+     { INT32_MAX, INT32_MAX, INT32_MAX, INT32_MAX },
+     { INT32_MAX, INT32_MAX, INT32_MAX, INT32_MAX } },
+#endif
   };
 
   for (size_t i = 0 ; i < (sizeof(test_vec) / sizeof(test_vec[0])) ; i++) {
     simde_float32x4_t a = simde_vld1q_f32(test_vec[i].a);
     simde_int32x4_t r3 = simde_vcvtq_n_s32_f32(a, 3);
     simde_int32x4_t r10 = simde_vcvtq_n_s32_f32(a, 10);
+    simde_int32x4_t r15 = simde_vcvtq_n_s32_f32(a, 15);
     simde_int32x4_t r16 = simde_vcvtq_n_s32_f32(a, 16);
     #if !defined(SIMDE_FAST_CONVERSION_RANGE)
       simde_int32x4_t r23 = simde_vcvtq_n_s32_f32(a, 23);
@@ -2286,6 +2314,7 @@ test_simde_vcvtq_n_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
 
     simde_test_arm_neon_assert_equal_i32x4(r3, simde_vld1q_s32(test_vec[i].r3));
     simde_test_arm_neon_assert_equal_i32x4(r10, simde_vld1q_s32(test_vec[i].r10));
+    simde_test_arm_neon_assert_equal_i32x4(r15, simde_vld1q_s32(test_vec[i].r15));
     simde_test_arm_neon_assert_equal_i32x4(r16, simde_vld1q_s32(test_vec[i].r16));
     #if !defined(SIMDE_FAST_CONVERSION_RANGE)
       simde_test_arm_neon_assert_equal_i32x4(r23, simde_vld1q_s32(test_vec[i].r23));
