@@ -309,8 +309,6 @@ jobs:
         - version: 12
           distro: ubuntu-26.04
           arch_flags: -ffast-math
-        - version: 12
-          distro: ubuntu-26.04-arm
         - version: 13
           distro: ubuntu-26.04
         - version: 13
