@@ -1068,6 +1068,9 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+      - name: Install unzip
+        shell: pwsh
+        run: if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) { choco install unzip --no-progress -y }
       - name: ccache
         uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
         with:
