@@ -1879,13 +1879,15 @@ test_simde_vcvt_n_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
       { -INT32_C(48064104), -INT32_C(52985856) },
       { INT32_MIN, INT32_MIN },
       { INT32_MIN, INT32_MIN } },
-    { { SIMDE_FLOAT32_C(65536.), SIMDE_FLOAT32_C(-65536.) }, // this element is only tested if !defined(SIMDE_FAST_CONVERSION_RANGE)
-      { INT32_C(524288),  -INT32_C(524288) },
-      { INT32_C(67108864),  -INT32_C(67108864) },
-      { INT32_MAX,  INT32_MIN },
-      { INT32_MAX,  INT32_MIN },
-      { INT32_MAX,  INT32_MIN },
-      { INT32_MAX,  INT32_MIN } },
+    #if !defined(SIMDE_FAST_CONVERSION_RANGE)
+      { { SIMDE_FLOAT32_C(65536.), SIMDE_FLOAT32_C(-65536.) },
+        { INT32_C(524288),  -INT32_C(524288) },
+        { INT32_C(67108864),  -INT32_C(67108864) },
+        { INT32_MAX,  INT32_MIN },
+        { INT32_MAX,  INT32_MIN },
+        { INT32_MAX,  INT32_MIN },
+        { INT32_MAX,  INT32_MIN } },
+    #endif
   };
 
   for (size_t i = 0 ; i < (sizeof(test_vec) / sizeof(test_vec[0])) ; i++) {
@@ -1901,14 +1903,8 @@ test_simde_vcvt_n_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
 
     simde_test_arm_neon_assert_equal_i32x2(r3, simde_vld1_s32(test_vec[i].r3));
     simde_test_arm_neon_assert_equal_i32x2(r10, simde_vld1_s32(test_vec[i].r10));
-    #if defined(SIMDE_FAST_CONVERSION_RANGE)
-      if(i == 0) {
-    #endif
-        simde_test_arm_neon_assert_equal_i32x2(r15, simde_vld1_s32(test_vec[i].r15));
-        simde_test_arm_neon_assert_equal_i32x2(r16, simde_vld1_s32(test_vec[i].r16));
-    #if defined(SIMDE_FAST_CONVERSION_RANGE)
-      }
-    #endif
+    simde_test_arm_neon_assert_equal_i32x2(r15, simde_vld1_s32(test_vec[i].r15));
+    simde_test_arm_neon_assert_equal_i32x2(r16, simde_vld1_s32(test_vec[i].r16));
     #if !defined(SIMDE_FAST_CONVERSION_RANGE)
       simde_test_arm_neon_assert_equal_i32x2(r23, simde_vld1_s32(test_vec[i].r23));
       simde_test_arm_neon_assert_equal_i32x2(r32, simde_vld1_s32(test_vec[i].r32));
