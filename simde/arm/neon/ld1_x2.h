@@ -379,7 +379,7 @@ simde_vld1_u64_x2(uint64_t const ptr[HEDLEY_ARRAY_PARAM(2)]) {
 SIMDE_FUNCTION_ATTRIBUTES
 simde_poly8x8x2_t
 simde_vld1_p8_x2(simde_poly8_t const ptr[HEDLEY_ARRAY_PARAM(16)]) {
-  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE) && !defined(SIMDE_BUG_GCC_95399)
+  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE) && !defined(SIMDE_BUG_GCC_95399b)
     return vld1_p8_x2(ptr);
   #else
     simde_poly8x8_private a_[2];
@@ -397,7 +397,7 @@ simde_vld1_p8_x2(simde_poly8_t const ptr[HEDLEY_ARRAY_PARAM(16)]) {
   #endif
 }
 #if defined(SIMDE_ARM_NEON_A32V7_ENABLE_NATIVE_ALIASES) || (defined(SIMDE_ENABLE_NATIVE_ALIASES) && \
-  defined(SIMDE_BUG_GCC_95399))
+  defined(SIMDE_BUG_GCC_95399b))
   #undef vld1_p8_x2
   #define vld1_p8_x2(a) simde_vld1_p8_x2((a))
 #endif
@@ -405,7 +405,7 @@ simde_vld1_p8_x2(simde_poly8_t const ptr[HEDLEY_ARRAY_PARAM(16)]) {
 SIMDE_FUNCTION_ATTRIBUTES
 simde_poly16x4x2_t
 simde_vld1_p16_x2(simde_poly16_t const ptr[HEDLEY_ARRAY_PARAM(8)]) {
-  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE) && !defined(SIMDE_BUG_GCC_95399)
+  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE) && !defined(SIMDE_BUG_GCC_95399b)
     return vld1_p16_x2(ptr);
   #else
     simde_poly16x4_private a_[2];
@@ -423,7 +423,7 @@ simde_vld1_p16_x2(simde_poly16_t const ptr[HEDLEY_ARRAY_PARAM(8)]) {
   #endif
 }
 #if defined(SIMDE_ARM_NEON_A32V7_ENABLE_NATIVE_ALIASES) || (defined(SIMDE_ENABLE_NATIVE_ALIASES) && \
-  defined(SIMDE_BUG_GCC_95399))
+  defined(SIMDE_BUG_GCC_95399b))
   #undef vld1_p16_x2
   #define vld1_p16_x2(a) simde_vld1_p16_x2((a))
 #endif
