@@ -1011,7 +1011,7 @@ HEDLEY_DIAGNOSTIC_POP
          ) && defined(SIMDE_ARCH_X86) && !defined(SIMDE_ARCH_AMD64)
 #      define SIMDE_BUG_GCC_94482
 #    endif
-#    if (defined(SIMDE_ARCH_X86) && !defined(SIMDE_ARCH_AMD64)) || defined(SIMDE_ARCH_ZARCH)
+#    if !((HEDLEY_GCC_VERSION_CHECK(10,5,0) && !HEDLEY_GCC_VERSION_CHECK(11,0,0)) || (HEDLEY_GCC_VERSION_CHECK(11,3,0) && !HEDLEY_GCC_VERSION_CHECK(12,0,0)) || HEDLEY_GCC_VERSION_CHECK(12,3,0)) && ((defined(SIMDE_ARCH_X86) && !defined(SIMDE_ARCH_AMD64)) || defined(SIMDE_ARCH_ZARCH))
 #      define SIMDE_BUG_GCC_53784
 #    endif
 #    if defined(SIMDE_ARCH_X86) || defined(SIMDE_ARCH_AMD64)
