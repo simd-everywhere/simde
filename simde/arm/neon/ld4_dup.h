@@ -457,7 +457,7 @@ simde_vld4q_dup_u64(uint64_t const * ptr) {
 SIMDE_FUNCTION_ATTRIBUTES
 simde_poly8x8x4_t
 simde_vld4_dup_p8(simde_poly8_t const * ptr) {
-  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE) && !defined(SIMDE_BUG_GCC_95399)
+  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE)
     return vld4_dup_p8(ptr);
   #else
     simde_poly8x8x4_t r;
@@ -476,7 +476,7 @@ simde_vld4_dup_p8(simde_poly8_t const * ptr) {
 SIMDE_FUNCTION_ATTRIBUTES
 simde_poly16x4x4_t
 simde_vld4_dup_p16(simde_poly16_t const * ptr) {
-  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE) && !defined(SIMDE_BUG_GCC_95399)
+  #if defined(SIMDE_ARM_NEON_A32V7_NATIVE)
     return vld4_dup_p16(ptr);
   #else
     simde_poly16x4x4_t r;
@@ -487,8 +487,7 @@ simde_vld4_dup_p16(simde_poly16_t const * ptr) {
     return r;
   #endif
 }
-#if defined(SIMDE_ARM_NEON_A32V7_ENABLE_NATIVE_ALIASES) || (defined(SIMDE_ENABLE_NATIVE_ALIASES) && \
-  defined(SIMDE_BUG_GCC_95399))
+#if defined(SIMDE_ARM_NEON_A32V7_ENABLE_NATIVE_ALIASES)
   #undef vld4_dup_p16
   #define vld4_dup_p16(a) simde_vld4_dup_p16((a))
 #endif

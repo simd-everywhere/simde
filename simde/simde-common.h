@@ -1055,6 +1055,9 @@ HEDLEY_DIAGNOSTIC_POP
 #    endif
 #    if defined(SIMDE_ARCH_ARM) && !defined(SIMDE_ARCH_AARCH64)
 #      define SIMDE_BUG_GCC_95399
+#      if !HEDLEY_GCC_VERSION_CHECK(14,1,0)
+#        define SIMDE_BUG_GCC_95399b
+#      endif
 #      define SIMDE_BUG_GCC_95471
 #      if !HEDLEY_GCC_VERSION_CHECK(17,0,0)
 #        define SIMDE_BUG_GCC_111609
