@@ -670,7 +670,11 @@ test_simde_vcvts_s32_f32 (SIMDE_MUNIT_TEST_ARGS) {
     { SIMDE_FLOAT32_C(  -125.28),
       -INT32_C(         125) },
     { SIMDE_FLOAT32_C(   784.80),
-       INT32_C(         784) }
+       INT32_C(         784) },
+    #if !defined(SIMDE_FAST_CONVERSION_RANGE)
+      { SIMDE_FLOAT32_C(2.1474836e+09),
+         INT32_C(2147483647) }
+    #endif
   };
 
   for (size_t i = 0 ; i < (sizeof(test_vec) / sizeof(test_vec[0])) ; i++) {
