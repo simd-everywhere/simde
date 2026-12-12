@@ -1401,6 +1401,9 @@ test_simde_vcvtq_u32_f32 (SIMDE_MUNIT_TEST_ARGS) {
       { { HEDLEY_STATIC_CAST(simde_float32, UINT32_MAX) + SIMDE_FLOAT32_C(10000.0), SIMDE_MATH_NANF, -SIMDE_MATH_NANF, SIMDE_MATH_INFINITYF },
         {           UINT32_MAX, UINT32_C(         0), UINT32_C(         0),           UINT32_MAX } },
     #endif
+    /* In range, at or above 2^31: x86's signed conversion needs these brought down by 2^31. */
+    { { SIMDE_FLOAT32_C(2147483648.0), SIMDE_FLOAT32_C(3000000000.0), SIMDE_FLOAT32_C(4294967040.0), SIMDE_FLOAT32_C(2147483904.0) },
+      { UINT32_C(2147483648), UINT32_C(3000000000), UINT32_C(4294967040), UINT32_C(2147483904) } },
     { { SIMDE_FLOAT32_C(   169.27), SIMDE_FLOAT32_C(   616.25), SIMDE_FLOAT32_C(   454.93), SIMDE_FLOAT32_C(   561.26) },
       { UINT32_C(       169), UINT32_C(       616), UINT32_C(       454), UINT32_C(       561) } },
     { { SIMDE_FLOAT32_C(   148.72), SIMDE_FLOAT32_C(   602.28), SIMDE_FLOAT32_C(   959.49), SIMDE_FLOAT32_C(   218.41) },
@@ -1454,6 +1457,9 @@ test_simde_vcvtq_u64_f64 (SIMDE_MUNIT_TEST_ARGS) {
       { {  -SIMDE_MATH_NAN, -SIMDE_FLOAT64_C(10000.0) },
         { UINT64_C(         0), UINT64_C(         0) } },
     #endif
+    /* In range, at or above 2^63: x86's signed conversion needs these brought down by 2^63. */
+    { { SIMDE_FLOAT64_C(9223372036854775808.0), SIMDE_FLOAT64_C(18446744073709549568.0) },
+      { UINT64_C(9223372036854775808), UINT64_C(18446744073709549568) } },
     { { SIMDE_FLOAT64_C(   182.67), SIMDE_FLOAT64_C(   140.69) },
       { UINT64_C(                 182), UINT64_C(                 140) } },
     { { SIMDE_FLOAT64_C(   326.15), SIMDE_FLOAT64_C(   465.87) },
