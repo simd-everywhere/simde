@@ -425,6 +425,7 @@ simde_avx512_families = [
   'srlv',
   'store',
   'storeu',
+  'stream',
   'sub',
   'subs',
   'ternarylogic',

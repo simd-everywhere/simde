@@ -138,6 +138,7 @@
 #include "avx512/srlv.h"
 #include "avx512/store.h"
 #include "avx512/storeu.h"
+#include "avx512/stream.h"
 #include "avx512/sub.h"
 #include "avx512/subs.h"
 #include "avx512/ternarylogic.h"
