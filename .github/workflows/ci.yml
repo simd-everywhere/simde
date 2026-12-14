@@ -340,20 +340,6 @@ jobs:
         - version: 15
           distro: ubuntu-26.04-arm
           plain: true
-        - version: 15  # plain armhf
-          distro: ubuntu-24.04-arm
-          gcc: arm-linux-gnueabihf
-          plain: true
-        - version: 15  # armv7
-          distro: ubuntu-24.04-arm
-          gcc: arm-linux-gnueabihf
-          arch_flags: -march=armv7-a+simd+neon-fp16
-          plain: true
-        - version: 15  # armv8 32-bit
-          distro: ubuntu-24.04-arm
-          gcc: arm-linux-gnueabihf
-          arch_flags: -mcpu=cortex-a32 -mfpu=crypto-neon-fp-armv8
-          plain: true
     runs-on: ${{ matrix.distro }}
     env:
       CFLAGS: ${{ matrix.arch_flags }} ${{ case(
@@ -362,16 +348,8 @@ jobs:
       CXXFLAGS: ${{ matrix.arch_flags }} ${{ case(
         matrix.plain == true, '-Wall -Wextra -Werror',
         '-march=native -Wall -Wextra -Werror') }}
-      CCBIN: ${{
-        case(
-          matrix.gcc == '', format('gcc-{0}', matrix.version),
-          format('{0}-gcc-{1}', matrix.gcc, matrix.version)
-        ) }}
-      CXXBIN: ${{
-        case(
-          matrix.gcc == '', format('g++-{0}', matrix.version),
-          format('{0}-g++-{1}', matrix.gcc, matrix.version)
-        ) }}
+      CCBIN: gcc-${{ matrix.version }}
+      CXXBIN: g++-${{ matrix.version }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -381,17 +359,14 @@ jobs:
       name: CPU Information
       run: |
         cat /proc/cpuinfo
-    - name: enable armhf
-      if: ${{ contains(matrix.gcc,'arm-linux-gnueabihf') }}
-      run: sudo dpkg --add-architecture armhf && sudo apt-get update && sudo apt-get install -y libstdc++6:armhf
     - if: ${{ contains(matrix.distro, 'ubuntu-24.04') && ( matrix.version == '15' )}}
       run: sudo add-apt-repository ppa:daawesomep/toolchain-backports-noble
     - name: Install APT Dependencies
       run: |
         sudo add-apt-repository ppa:ccache-backports/ccache-backports-ppa
         sudo apt-get -y install --no-install-recommends pipx ninja-build \
-          ccache gcc-${{ case(matrix.gcc == '', matrix.version, format('{0}-{1}', matrix.version, matrix.gcc)) }} \
-          g++-${{ case(matrix.gcc == '', matrix.version, format('{0}-{1}', matrix.version, matrix.gcc)) }}
+          ccache gcc-${{ matrix.version }} \
+          g++-${{ matrix.version }}
         sudo apt-get -y purge g++ gcc
         pipx install meson==1.3.2
     - if: ${{ matrix.version == '15' }}
@@ -429,6 +404,19 @@ jobs:
           arch_deb: armel
           arch_gnu: arm
           distro: ubuntu-26.04
+        - version: 15
+          cross: armv7
+          arch_gnu: arm
+          arch_gnu_abi: eabihf
+          arch_deb: armhf
+          distro: ubuntu-26.04-arm
+        - extra: -32bit
+          version: 15
+          cross: armv8
+          arch_gnu: arm
+          arch_gnu_abi: eabihf
+          arch_deb: armhf
+          distro: ubuntu-26.04-arm
         - version: 15
           cross: s390x
           arch_gnu: s390x
@@ -481,7 +469,7 @@ jobs:
           gcc-${{ matrix.version }}-${{ matrix.arch_gnu }}-linux-gnu${{ matrix.arch_gnu_abi }} \
           g++-${{ matrix.version }}-${{ matrix.arch_gnu }}-linux-gnu${{ matrix.arch_gnu_abi }} \
           binfmt-support qemu-user-binfmt-hwe  pipx libc6-${{ matrix.arch_deb }}-cross
-        pipx install meson==1.3.2
+        pipx install meson==1.5.2
     - name: ccache
       uses: hendrikmuhs/ccache-action@d13549f86cd58e3d99fb3f66158fef93990948af # v1.2.28
       with:
@@ -624,6 +612,12 @@ jobs:
           cross: armel
           arch_gnu_abi: eabi
           arch_deb: armel
+          arch_gnu: arm
+          distro: ubuntu-26.04-arm
+        - version: 23
+          cross: armv7
+          arch_deb: armhf
+          arch_gnu_abi: eabihf
           arch_gnu: arm
           distro: ubuntu-26.04-arm
         - version: 23
@@ -822,11 +816,6 @@ jobs:
         - version: "21"
           distro: ubuntu-26.04-arm
           arch_flags: -Wno-unsafe-buffer-usage -Wno-switch-default -Wno-c++-keyword -O2
-        - version: "21"  # armv7
-          distro: ubuntu-24.04-arm
-          arch_flags: --target=arm-linux-gnueabihf -march=armv7-a -mfpu=neon -isystem=/usr/arm-linux-gnueabihf/include -Wno-unsafe-buffer-usage -Wno-switch-default -Wno-c++-keyword
-          pkg: g++-arm-linux-gnueabihf
-          plain: true
         - version: "21"  # x86 no -march=native
           distro: ubuntu-26.04
           arch_flags: -Wno-unsafe-buffer-usage -Wno-switch-default -Wno-c++-keyword -O2
@@ -892,9 +881,6 @@ jobs:
       name: CPU Information
       run: |
         cat /proc/cpuinfo
-    - name: enable armhf
-      if: ${{ matrix.pkg == 'g++-arm-linux-gnueabihf' }}
-      run: sudo dpkg --add-architecture armhf && sudo apt-get update && sudo apt-get install -y libstdc++6:armhf
     - name: Install newer clang
       if: ${{ fromJSON(matrix.version) >= '21' }}
       run: |
@@ -905,7 +891,7 @@ jobs:
       run: |
         sudo add-apt-repository ppa:ccache-backports/ccache-backports-ppa
         sudo apt-get -y --no-install-recommends install ninja-build pipx \
-          clang-${{ matrix.version }} ccache ${{ matrix.pkg }}
+          clang-${{ matrix.version }} ccache
         pipx install meson==1.3.2
         sudo rm /usr/bin/gcc /usr/bin/g++ /usr/bin/cc /usr/bin/c++
         sudo ln -s "$(command -v clang-${{ matrix.version }})" /usr/bin/cc
