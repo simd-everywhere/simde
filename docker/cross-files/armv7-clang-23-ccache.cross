@@ -6,7 +6,7 @@ strip = 'llvm-strip-23'
 objcopy = 'llvm-objcopy-23'
 c_ld = 'lld'
 cpp_ld = 'lld'
-exe_wrapper = ['qemu-arm-static', '-L', '/usr/arm-linux-gnueabihf']
+exe_wrapper = ['qemu-arm', '-L', '/usr/arm-linux-gnueabihf']
 
 [built-in options]
 c_args = ['--target=arm-linux-gnueabihf', '-march=armv7-a', '-mfpu=neon', '-isystem=/usr/arm-linux-gnueabihf/include', '-Weverything', '-fno-lax-vector-conversions', '-Werror', '-Wno-unsafe-buffer-usage', '-Wno-switch-default', '-Wno-c++-keyword']
