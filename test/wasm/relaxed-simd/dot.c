@@ -21,7 +21,7 @@
  * SOFTWARE.
  *
  * Copyright:
- *   2021      Evan Nemerson <evan@nemerson.com>
+ *   2026      Matt Hargett <1550766+matthargett@users.noreply.github.com>
  */
 
 #define SIMDE_TEST_WASM_RELAXED_SIMD_INSN dot
