@@ -319,8 +319,9 @@ test_simde_mm512_stream_load_si512 (SIMDE_MUNIT_TEST_ARGS) {
     /* The source must be 64-byte aligned.  It is also non-const since
      * GCC declares the native function as taking a (non-const) void*. */
     simde__m512i a;
+    simde__m512i r;
     simde_memcpy(&a, test_vec[i].a, sizeof(a));
-    simde__m512i r = simde_mm512_stream_load_si512(&a);
+    r = simde_mm512_stream_load_si512(&a);
     simde_test_x86_assert_equal_i32x16(r, simde_mm512_loadu_si512(test_vec[i].r));
   }
 
