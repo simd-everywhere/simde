@@ -5,7 +5,7 @@ ar = 'arm-linux-gnueabihf-ar'
 strip = 'arm-linux-gnueabihf-strip'
 objcopy = 'arm-linux-gnueabihf-objcopy'
 ld = 'arm-linux-gnueabihf-ld'
-exe_wrapper = ['qemu-arm-static', '-L', '/usr/arm-linux-gnueabihf']
+exe_wrapper = ['qemu-arm', '-L', '/usr/arm-linux-gnueabihf']
 
 [built-in options]
 c_args = ['-mcpu=cortex-a32', '-mfpu=crypto-neon-fp-armv8', '-Wextra', '-Werror']
