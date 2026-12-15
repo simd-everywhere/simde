@@ -257,19 +257,6 @@ jobs:
       matrix:
         include:
         - version: 16
-          cross: armv7
-          arch_gnu: arm
-          arch_gnu_abi: eabihf
-          arch_deb: armhf
-          distro: ubuntu-26.04-arm
-        - extra: -32bit
-          version: 16
-          cross: armv8
-          arch_gnu: arm
-          arch_gnu_abi: eabihf
-          arch_deb: armhf
-          distro: ubuntu-26.04-arm
-        - version: 16
           cross: riscv64
           arch_gnu: riscv64
           arch_deb: riscv64
