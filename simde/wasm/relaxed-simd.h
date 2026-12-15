@@ -22,6 +22,7 @@
  *
  * Copyright:
  *   2021      Evan Nemerson <evan@nemerson.com>
+ *   2026      Matt Hargett <matt@rbckr.co>
  */
 
 #if !defined(SIMDE_WASM_RELAXED_SIMD_H)
@@ -601,6 +602,89 @@ simde_wasm_f64x2_relaxed_max (simde_v128_t a, simde_v128_t b) {
 }
 #if defined(SIMDE_WASM_RELAXED_SIMD_ENABLE_NATIVE_ALIASES)
   #define wasm_f32x4_relaxed_max(a, b) simde_wasm_f64x2_relaxed_max((a), (b))
+#endif
+
+/* q15mulr */
+
+SIMDE_FUNCTION_ATTRIBUTES
+simde_v128_t
+simde_wasm_i16x8_relaxed_q15mulr (simde_v128_t a, simde_v128_t b) {
+  #if defined(SIMDE_WASM_RELAXED_SIMD_NATIVE)
+    return wasm_i16x8_relaxed_q15mulr(a, b);
+  #elif defined(SIMDE_X86_SSSE3_NATIVE)
+    /* INT16_MIN * INT16_MIN wraps to INT16_MIN, which is allowed */
+    return simde_v128_from_m128i(_mm_mulhrs_epi16(simde_v128_to_m128i(a), simde_v128_to_m128i(b)));
+  #else
+    return simde_wasm_i16x8_q15mulr_sat(a, b);
+  #endif
+}
+#if defined(SIMDE_WASM_RELAXED_SIMD_ENABLE_NATIVE_ALIASES)
+  #define wasm_i16x8_relaxed_q15mulr(a, b) simde_wasm_i16x8_relaxed_q15mulr((a), (b))
+#endif
+
+/* dot */
+
+SIMDE_FUNCTION_ATTRIBUTES
+simde_v128_t
+simde_wasm_i16x8_relaxed_dot_i8x16_i7x16 (simde_v128_t a, simde_v128_t b) {
+  #if defined(SIMDE_WASM_RELAXED_SIMD_NATIVE)
+    return wasm_i16x8_relaxed_dot_i8x16_i7x16(a, b);
+  #else
+    simde_v128_private
+      a_ = simde_v128_to_private(a),
+      b_ = simde_v128_to_private(b),
+      r_;
+
+    #if defined(SIMDE_X86_SSSE3_NATIVE)
+      /* reads b as unsigned and saturates, which is allowed when the top
+       * bit of a lane of b is set */
+      r_.sse_m128i = _mm_maddubs_epi16(b_.sse_m128i, a_.sse_m128i);
+    #elif defined(SIMDE_ARM_NEON_A64V8_NATIVE)
+      int16x8_t pl = vmull_s8(vget_low_s8(a_.neon_i8), vget_low_s8(b_.neon_i8));
+      int16x8_t ph = vmull_high_s8(a_.neon_i8, b_.neon_i8);
+      r_.neon_i16 = vpaddq_s16(pl, ph);
+    #elif defined(SIMDE_ARM_NEON_A32V7_NATIVE)
+      int16x8_t pl = vmull_s8(vget_low_s8(a_.neon_i8), vget_low_s8(b_.neon_i8));
+      int16x8_t ph = vmull_s8(vget_high_s8(a_.neon_i8), vget_high_s8(b_.neon_i8));
+      int16x4_t rl = vpadd_s16(vget_low_s16(pl), vget_high_s16(pl));
+      int16x4_t rh = vpadd_s16(vget_low_s16(ph), vget_high_s16(ph));
+      r_.neon_i16 = vcombine_s16(rl, rh);
+    #else
+      SIMDE_VECTORIZE
+      for (size_t i = 0 ; i < (sizeof(r_.i16) / sizeof(r_.i16[0])) ; i++) {
+        int32_t sum =
+          HEDLEY_STATIC_CAST(int32_t, a_.i8[2 * i    ]) * HEDLEY_STATIC_CAST(int32_t, b_.i8[2 * i    ]) +
+          HEDLEY_STATIC_CAST(int32_t, a_.i8[2 * i + 1]) * HEDLEY_STATIC_CAST(int32_t, b_.i8[2 * i + 1]);
+        /* wraps when the top bit of a lane of b is set, which is allowed */
+        r_.u16[i] = HEDLEY_STATIC_CAST(uint16_t, sum);
+      }
+    #endif
+
+    return simde_v128_from_private(r_);
+  #endif
+}
+#if defined(SIMDE_WASM_RELAXED_SIMD_ENABLE_NATIVE_ALIASES)
+  #define wasm_i16x8_relaxed_dot_i8x16_i7x16(a, b) simde_wasm_i16x8_relaxed_dot_i8x16_i7x16((a), (b))
+#endif
+
+SIMDE_FUNCTION_ATTRIBUTES
+simde_v128_t
+simde_wasm_i32x4_relaxed_dot_i8x16_i7x16_add (simde_v128_t a, simde_v128_t b, simde_v128_t c) {
+  #if defined(SIMDE_WASM_RELAXED_SIMD_NATIVE)
+    return wasm_i32x4_relaxed_dot_i8x16_i7x16_add(a, b, c);
+  #elif defined(SIMDE_ARM_NEON_A32V8_NATIVE) && defined(SIMDE_ARCH_ARM_DOTPROD)
+    return simde_v128_from_neon_i32(vdotq_s32(simde_v128_to_neon_i32(c), simde_v128_to_neon_i8(a), simde_v128_to_neon_i8(b)));
+  #elif defined(SIMDE_X86_SSSE3_NATIVE)
+    __m128i dot = _mm_maddubs_epi16(simde_v128_to_m128i(b), simde_v128_to_m128i(a));
+    return simde_v128_from_m128i(_mm_add_epi32(_mm_madd_epi16(dot, _mm_set1_epi16(1)), simde_v128_to_m128i(c)));
+  #elif defined(SIMDE_ARM_NEON_A32V7_NATIVE)
+    return simde_v128_from_neon_i32(vpadalq_s16(simde_v128_to_neon_i32(c), simde_v128_to_neon_i16(simde_wasm_i16x8_relaxed_dot_i8x16_i7x16(a, b))));
+  #else
+    return simde_wasm_i32x4_add(simde_wasm_i32x4_extadd_pairwise_i16x8(simde_wasm_i16x8_relaxed_dot_i8x16_i7x16(a, b)), c);
+  #endif
+}
+#if defined(SIMDE_WASM_RELAXED_SIMD_ENABLE_NATIVE_ALIASES)
+  #define wasm_i32x4_relaxed_dot_i8x16_i7x16_add(a, b, c) simde_wasm_i32x4_relaxed_dot_i8x16_i7x16_add((a), (b), (c))
 #endif
 
 SIMDE_END_DECLS_

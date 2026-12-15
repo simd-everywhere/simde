@@ -1,11 +1,13 @@
 fs = import('fs')
 
 simde_test_wasm_relaxed_simd_tests = [
+  'dot',
   'laneselect',
   'madd',
   'max',
   'min',
   'nmadd',
+  'q15mulr',
   'swizzle',
   'trunc',
 ]
