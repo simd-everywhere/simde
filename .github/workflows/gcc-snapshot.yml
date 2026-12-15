@@ -268,7 +268,7 @@ jobs:
           arch_gnu: arm
           arch_gnu_abi: eabihf
           arch_deb: armhf
-          distro: ubuntu-26.04-ar
+          distro: ubuntu-26.04-arm
         - version: 16
           cross: riscv64
           arch_gnu: riscv64
