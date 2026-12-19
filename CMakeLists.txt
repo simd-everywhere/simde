@@ -46,6 +46,7 @@ write_basic_package_version_file(
     ${CMAKE_CURRENT_BINARY_DIR}/simde-config-version.cmake
     VERSION ${PROJECT_VERSION}
     COMPATIBILITY SameMajorVersion
+    ARCH_INDEPENDENT
 )
 
 file(
