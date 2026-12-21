@@ -1081,6 +1081,15 @@
       "contributions": [
         "platform"
       ]
+    },
+    {
+      "login": "mcatanzaro",
+      "name": "Michael Catanzaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1424966?v=4",
+      "profile": "https://blogs.gnome.org/mcatanzaro",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7
