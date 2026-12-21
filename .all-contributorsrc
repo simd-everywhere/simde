@@ -829,6 +829,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "jawj",
+      "name": "George MacKerron",
+      "avatar_url": "https://avatars.githubusercontent.com/u/141620?v=4",
+      "profile": "http://mackerron.com/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7
