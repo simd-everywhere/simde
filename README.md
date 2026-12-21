@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-82-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-83-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -516,6 +516,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/woobble"><img src="https://avatars.githubusercontent.com/u/25537119?v=4&size=100" width="100px" height="100px" alt="Felix Sternberg"/><br /><sub><b>Felix Sternberg</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=woobble" title="Code">💻</a> <a href="https://github.com/nemequ/simde/commits?author=woobble" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/fo40225"><img src="https://avatars.githubusercontent.com/u/10285869?v=4&size=100" width="100px" height="100px" alt="fo40225"/><br /><sub><b>fo40225</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=fo40225" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://blog.qinyn.eu.org/"><img src="https://avatars.githubusercontent.com/u/39023210?v=4&size=100" width="100px" height="100px" alt="Yinan Qin"/><br /><sub><b>Yinan Qin</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=elysia-best" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/iv-m"><img src="https://avatars.githubusercontent.com/u/16572972?v=4&size=100" width="100px" height="100px" alt="Ivan Melnikov"/><br /><sub><b>Ivan Melnikov</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=iv-m" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
