@@ -1000,6 +1000,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "jinboson",
+      "name": "jinboson",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57989823?v=4",
+      "profile": "https://github.com/jinboson",
+      "contributions": [
+        "platform"
+      ]
     }
   ],
   "contributorsPerLine": 7
