@@ -919,6 +919,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "ahoarau",
+      "name": "Antoine Hoarau",
+      "avatar_url": "https://avatars.githubusercontent.com/u/703240?v=4",
+      "profile": "https://github.com/ahoarau",
+      "contributions": [
+        "platform"
+      ]
     }
   ],
   "contributorsPerLine": 7
