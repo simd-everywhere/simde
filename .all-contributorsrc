@@ -1090,6 +1090,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "clopez",
+      "name": "Carlos Alberto Lopez Perez",
+      "avatar_url": "https://avatars.githubusercontent.com/u/221181?v=4",
+      "profile": "https://planet.igalia.com/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7

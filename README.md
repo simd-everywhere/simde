@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-112-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-113-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -554,6 +554,9 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/AlexK-BD"><img src="https://avatars.githubusercontent.com/u/89589208?v=4&size=100" width="100px" height="100px" alt="AlexK-BD"/><br /><sub><b>AlexK-BD</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=AlexK-BD" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Ruhung"><img src="https://avatars.githubusercontent.com/u/143302514?v=4&size=100" width="100px" height="100px" alt="Rux124"/><br /><sub><b>Rux124</b></sub></a><br /><a href="#platform-Ruhung" title="Packaging/porting to new platform">📦</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://blogs.gnome.org/mcatanzaro"><img src="https://avatars.githubusercontent.com/u/1424966?v=4&size=100" width="100px" height="100px" alt="Michael Catanzaro"/><br /><sub><b>Michael Catanzaro</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=mcatanzaro" title="Code">💻</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://planet.igalia.com/"><img src="https://avatars.githubusercontent.com/u/221181?v=4&size=100" width="100px" height="100px" alt="Carlos Alberto Lopez Perez"/><br /><sub><b>Carlos Alberto Lopez Perez</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=clopez" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
