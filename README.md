@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-99-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-100-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -539,6 +539,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/ethomag"><img src="https://avatars.githubusercontent.com/u/16134772?v=4&size=100" width="100px" height="100px" alt="ethomag"/><br /><sub><b>ethomag</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=ethomag" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Ryo-not-rio"><img src="https://avatars.githubusercontent.com/u/60484930?v=4&size=100" width="100px" height="100px" alt="Ryo Suzuki"/><br /><sub><b>Ryo Suzuki</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=Ryo-not-rio" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
