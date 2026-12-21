@@ -838,6 +838,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "brad0",
+      "name": "Brad Smith",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1129902?v=4",
+      "profile": "https://github.com/brad0",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7
