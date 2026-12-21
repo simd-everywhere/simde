@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-104-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-105-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -544,6 +544,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://rchrist.io/"><img src="https://avatars.githubusercontent.com/u/22774099?v=4&size=100" width="100px" height="100px" alt="Robin Christ"/><br /><sub><b>Robin Christ</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=robinchrist" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/jinboson"><img src="https://avatars.githubusercontent.com/u/57989823?v=4&size=100" width="100px" height="100px" alt="jinboson"/><br /><sub><b>jinboson</b></sub></a><br /><a href="#platform-jinboson" title="Packaging/porting to new platform">📦</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/HecaiYuan"><img src="https://avatars.githubusercontent.com/u/87712576?v=4&size=100" width="100px" height="100px" alt="Hecai Yuan"/><br /><sub><b>Hecai Yuan</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=HecaiYuan" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/bd-jahn"><img src="https://avatars.githubusercontent.com/u/180458459?v=4&size=100" width="100px" height="100px" alt="bd-jahn"/><br /><sub><b>bd-jahn</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=bd-jahn" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
