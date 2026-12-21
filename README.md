@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-98-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-99-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -536,6 +536,9 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/stellar-aria"><img src="https://avatars.githubusercontent.com/u/122173759?v=4&size=100" width="100px" height="100px" alt="Katherine Whitlock"/><br /><sub><b>Katherine Whitlock</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=stellar-aria" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="http://macos-powerpc.org/"><img src="https://avatars.githubusercontent.com/u/92015510?v=4&size=100" width="100px" height="100px" alt="Sergey Fedorov"/><br /><sub><b>Sergey Fedorov</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=barracuda156" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/michael-chuh"><img src="https://avatars.githubusercontent.com/u/107250099?v=4&size=100" width="100px" height="100px" alt="michael-chuh"/><br /><sub><b>michael-chuh</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=michael-chuh" title="Code">💻</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ethomag"><img src="https://avatars.githubusercontent.com/u/16134772?v=4&size=100" width="100px" height="100px" alt="ethomag"/><br /><sub><b>ethomag</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=ethomag" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
