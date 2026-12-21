@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-79-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-80-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -513,6 +513,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/zengdage"><img src="https://avatars.githubusercontent.com/u/16076103?v=4&size=100" width="100px" height="100px" alt="Zhijin Zeng"/><br /><sub><b>Zhijin Zeng</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=zengdage" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/kjg0724"><img src="https://avatars.githubusercontent.com/u/63202356?v=4&size=100" width="100px" height="100px" alt="kjg0724"/><br /><sub><b>kjg0724</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=kjg0724" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/woobble"><img src="https://avatars.githubusercontent.com/u/25537119?v=4&size=100" width="100px" height="100px" alt="Felix Sternberg"/><br /><sub><b>Felix Sternberg</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=woobble" title="Code">💻</a> <a href="https://github.com/nemequ/simde/commits?author=woobble" title="Tests">⚠️</a></td>
     </tr>
   </tbody>
 </table>

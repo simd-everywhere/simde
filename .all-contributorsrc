@@ -792,6 +792,16 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "woobble",
+      "name": "Felix Sternberg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25537119?v=4",
+      "profile": "https://github.com/woobble",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ],
   "contributorsPerLine": 7
