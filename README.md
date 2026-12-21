@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-90-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-91-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -526,6 +526,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/48762"><img src="https://avatars.githubusercontent.com/u/35690964?v=4&size=100" width="100px" height="100px" alt="48762"/><br /><sub><b>48762</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=48762" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/cwiede"><img src="https://avatars.githubusercontent.com/u/62332054?v=4&size=100" width="100px" height="100px" alt="Christoph Wiedemann"/><br /><sub><b>Christoph Wiedemann</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=cwiede" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/shiptux"><img src="https://avatars.githubusercontent.com/u/22735550?v=4&size=100" width="100px" height="100px" alt="Cheng Li"/><br /><sub><b>Cheng Li</b></sub></a><br /><a href="#platform-shiptux" title="Packaging/porting to new platform">📦</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ajraymond"><img src="https://avatars.githubusercontent.com/u/365080?v=4&size=100" width="100px" height="100px" alt="Alexandre J. Raymond"/><br /><sub><b>Alexandre J. Raymond</b></sub></a><br /><a href="#platform-ajraymond" title="Packaging/porting to new platform">📦</a></td>
     </tr>
   </tbody>
 </table>
