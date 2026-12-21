@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-110-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-111-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -552,6 +552,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Qingwu-Li"><img src="https://avatars.githubusercontent.com/u/10240286?v=4&size=100" width="100px" height="100px" alt="LI Qingwu"/><br /><sub><b>LI Qingwu</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=Qingwu-Li" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/yinshiyou"><img src="https://avatars.githubusercontent.com/u/13247384?v=4&size=100" width="100px" height="100px" alt="Shiyou"/><br /><sub><b>Shiyou</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=yinshiyou" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/AlexK-BD"><img src="https://avatars.githubusercontent.com/u/89589208?v=4&size=100" width="100px" height="100px" alt="AlexK-BD"/><br /><sub><b>AlexK-BD</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=AlexK-BD" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Ruhung"><img src="https://avatars.githubusercontent.com/u/143302514?v=4&size=100" width="100px" height="100px" alt="Rux124"/><br /><sub><b>Rux124</b></sub></a><br /><a href="#platform-Ruhung" title="Packaging/porting to new platform">📦</a></td>
     </tr>
   </tbody>
 </table>
