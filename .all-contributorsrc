@@ -1036,6 +1036,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "K-os",
+      "name": "Gabriel Hege",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1234489?v=4",
+      "profile": "https://github.com/K-os",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7
