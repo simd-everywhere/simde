@@ -946,6 +946,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "barracuda156",
+      "name": "Sergey Fedorov",
+      "avatar_url": "https://avatars.githubusercontent.com/u/92015510?v=4",
+      "profile": "http://macos-powerpc.org/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7
