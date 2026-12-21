@@ -910,6 +910,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "TheNumbat",
+      "name": "Max Slater",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10162380?v=4",
+      "profile": "https://thenumb.at/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7
