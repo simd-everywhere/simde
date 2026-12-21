@@ -1,6 +1,6 @@
 # SIMD Everywhere
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-85-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-86-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![Chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://matrix.to/#/#simd-everywhere_community:gitter.im)
 [![codecov](https://codecov.io/gh/simd-everywhere/simde/branch/master/graph/badge.svg?token=jcMBoRk0ui)](https://codecov.io/gh/simd-everywhere/simde)
@@ -521,6 +521,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/brad0"><img src="https://avatars.githubusercontent.com/u/1129902?v=4&size=100" width="100px" height="100px" alt="Brad Smith"/><br /><sub><b>Brad Smith</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=brad0" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://turbolent.com/"><img src="https://avatars.githubusercontent.com/u/51661?v=4&size=100" width="100px" height="100px" alt="Bastian Müller"/><br /><sub><b>Bastian Müller</b></sub></a><br /><a href="https://github.com/nemequ/simde/commits?author=turbolent" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
