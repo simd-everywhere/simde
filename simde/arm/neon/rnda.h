@@ -58,7 +58,11 @@ simde_vrnda_f16(simde_float16x4_t a) {
       r_,
       a_ = simde_float16x4_to_private(a);
     #if defined(SIMDE_RISCV_V_NATIVE) && defined(SIMDE_ARCH_RISCV_ZVFH)
-      r_.sv64 = __riscv_vfcvt_f_x_v_f16m1(__riscv_vfcvt_x_f_v_i16m1_rm(a_.sv64, 0, 4), 4);
+      vfloat16m1_t abs_a = __riscv_vfabs_v_f16m1(a_.sv64, 4);
+      vbool16_t mask = __riscv_vmflt_vf_f16m1_b16(abs_a, HEDLEY_STATIC_CAST(_Float16, 1024.0f), 4);
+      vint16m1_t rounded_i = __riscv_vfcvt_x_f_v_i16m1_rm_m(mask, a_.sv64, __RISCV_FRM_RMM, 4);
+      vfloat16m1_t rounded_f = __riscv_vfcvt_f_x_v_f16m1_m(mask, rounded_i, 4);
+      r_.sv64 = __riscv_vfsgnj_vv_f16m1_mu(mask, a_.sv64, rounded_f, a_.sv64, 4);
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
@@ -85,14 +89,11 @@ simde_vrnda_f32(simde_float32x2_t a) {
       a_ = simde_float32x2_to_private(a);
 
     #if defined(SIMDE_RISCV_V_NATIVE)
-      #if defined(SIMDE_FAST_NANS)
-        r_.sv64 = __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a_.sv64, 0, 2), 2);
-      #else
-        simde_float32 nan = SIMDE_MATH_NAN;
-        vbool32_t mask = __riscv_vmseq_vx_u32m1_b32(__riscv_vfclass_v_u32m1(a_.sv64 , 2) , 512 , 2);
-        r_.sv64 = __riscv_vfmerge_vfm_f32m1(__riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a_.sv64, 0, 2), 2), \
-                  nan, mask, 2);
-      #endif
+      vfloat32m1_t abs_a = __riscv_vfabs_v_f32m1(a_.sv64, 2);
+      vbool32_t mask = __riscv_vmflt_vf_f32m1_b32(abs_a, SIMDE_FLOAT32_C(8388608.0), 2);
+      vint32m1_t rounded_i = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a_.sv64, __RISCV_FRM_RMM, 2);
+      vfloat32m1_t rounded_f = __riscv_vfcvt_f_x_v_f32m1_m(mask, rounded_i, 2);
+      r_.sv64 = __riscv_vfsgnj_vv_f32m1_mu(mask, a_.sv64, rounded_f, a_.sv64, 2);
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
@@ -119,14 +120,11 @@ simde_vrnda_f64(simde_float64x1_t a) {
       a_ = simde_float64x1_to_private(a);
 
     #if defined(SIMDE_RISCV_V_NATIVE)
-      #if defined(SIMDE_FAST_NANS)
-        r_.sv64 = __riscv_vfcvt_f_x_v_f64m1(__riscv_vfcvt_x_f_v_i64m1_rm(a_.sv64, 0, 1), 1);
-      #else
-        simde_float64 nan = SIMDE_MATH_NAN;
-        vbool64_t mask = __riscv_vmseq_vx_u64m1_b64(__riscv_vfclass_v_u64m1(a_.sv64 , 1) , 512 , 1);
-        r_.sv64 = __riscv_vfmerge_vfm_f64m1(__riscv_vfcvt_f_x_v_f64m1(__riscv_vfcvt_x_f_v_i64m1_rm(a_.sv64, 0, 1), 1), \
-                  nan, mask, 1);
-      #endif
+      vfloat64m1_t abs_a = __riscv_vfabs_v_f64m1(a_.sv64, 1);
+      vbool64_t mask = __riscv_vmflt_vf_f64m1_b64(abs_a, SIMDE_FLOAT64_C(4503599627370496.0), 1);
+      vint64m1_t rounded_i = __riscv_vfcvt_x_f_v_i64m1_rm_m(mask, a_.sv64, __RISCV_FRM_RMM, 1);
+      vfloat64m1_t rounded_f = __riscv_vfcvt_f_x_v_f64m1_m(mask, rounded_i, 1);
+      r_.sv64 = __riscv_vfsgnj_vv_f64m1_mu(mask, a_.sv64, rounded_f, a_.sv64, 1);
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
@@ -152,7 +150,11 @@ simde_vrndaq_f16(simde_float16x8_t a) {
       r_,
       a_ = simde_float16x8_to_private(a);
     #if defined(SIMDE_RISCV_V_NATIVE) && defined(SIMDE_ARCH_RISCV_ZVFH)
-      r_.sv128 = __riscv_vfcvt_f_x_v_f16m1(__riscv_vfcvt_x_f_v_i16m1_rm(a_.sv128, 0, 8), 8);
+      vfloat16m1_t abs_a = __riscv_vfabs_v_f16m1(a_.sv128, 8);
+      vbool16_t mask = __riscv_vmflt_vf_f16m1_b16(abs_a, HEDLEY_STATIC_CAST(_Float16, 1024.0f), 8);
+      vint16m1_t rounded_i = __riscv_vfcvt_x_f_v_i16m1_rm_m(mask, a_.sv128, __RISCV_FRM_RMM, 8);
+      vfloat16m1_t rounded_f = __riscv_vfcvt_f_x_v_f16m1_m(mask, rounded_i, 8);
+      r_.sv128 = __riscv_vfsgnj_vv_f16m1_mu(mask, a_.sv128, rounded_f, a_.sv128, 8);
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
@@ -179,14 +181,11 @@ simde_vrndaq_f32(simde_float32x4_t a) {
       a_ = simde_float32x4_to_private(a);
 
     #if defined(SIMDE_RISCV_V_NATIVE)
-      #if defined(SIMDE_FAST_NANS)
-        r_.sv128 = __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a_.sv128, 0, 4), 4);
-      #else
-        simde_float32 nan = SIMDE_MATH_NAN;
-        vbool32_t mask = __riscv_vmseq_vx_u32m1_b32(__riscv_vfclass_v_u32m1(a_.sv128 , 4) , 512 , 4);
-        r_.sv128 = __riscv_vfmerge_vfm_f32m1(__riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a_.sv128, 0, 4), 4), \
-                  nan, mask, 4);
-      #endif
+      vfloat32m1_t abs_a = __riscv_vfabs_v_f32m1(a_.sv128, 4);
+      vbool32_t mask = __riscv_vmflt_vf_f32m1_b32(abs_a, SIMDE_FLOAT32_C(8388608.0), 4);
+      vint32m1_t rounded_i = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a_.sv128, __RISCV_FRM_RMM, 4);
+      vfloat32m1_t rounded_f = __riscv_vfcvt_f_x_v_f32m1_m(mask, rounded_i, 4);
+      r_.sv128 = __riscv_vfsgnj_vv_f32m1_mu(mask, a_.sv128, rounded_f, a_.sv128, 4);
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
@@ -213,14 +212,11 @@ simde_vrndaq_f64(simde_float64x2_t a) {
       a_ = simde_float64x2_to_private(a);
 
     #if defined(SIMDE_RISCV_V_NATIVE)
-      #if defined(SIMDE_FAST_NANS)
-        r_.sv128 = __riscv_vfcvt_f_x_v_f64m1(__riscv_vfcvt_x_f_v_i64m1_rm(a_.sv128, 0, 2), 2);
-      #else
-        simde_float64 nan = SIMDE_MATH_NAN;
-        vbool64_t mask = __riscv_vmseq_vx_u64m1_b64(__riscv_vfclass_v_u64m1(a_.sv128 , 2) , 512 , 2);
-        r_.sv128 = __riscv_vfmerge_vfm_f64m1(__riscv_vfcvt_f_x_v_f64m1(__riscv_vfcvt_x_f_v_i64m1_rm(a_.sv128, 0, 2), 2), \
-                  nan, mask, 2);
-      #endif
+      vfloat64m1_t abs_a = __riscv_vfabs_v_f64m1(a_.sv128, 2);
+      vbool64_t mask = __riscv_vmflt_vf_f64m1_b64(abs_a, SIMDE_FLOAT64_C(4503599627370496.0), 2);
+      vint64m1_t rounded_i = __riscv_vfcvt_x_f_v_i64m1_rm_m(mask, a_.sv128, __RISCV_FRM_RMM, 2);
+      vfloat64m1_t rounded_f = __riscv_vfcvt_f_x_v_f64m1_m(mask, rounded_i, 2);
+      r_.sv128 = __riscv_vfsgnj_vv_f64m1_mu(mask, a_.sv128, rounded_f, a_.sv128, 2);
     #else
       SIMDE_VECTORIZE
       for (size_t i = 0 ; i < (sizeof(r_.values) / sizeof(r_.values[0])) ; i++) {
