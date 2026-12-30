@@ -36,6 +36,16 @@ test_simde_vmaxnmv_f16 (SIMDE_MUNIT_TEST_ARGS) {
     simde_float16_t a[4];
     simde_float16_t r;
   } test_vec[] = {
+    #if !defined(SIMDE_FAST_NANS)
+    { {  SIMDE_NANHF,                      SIMDE_FLOAT16_VALUE(     1.500),  SIMDE_NANHF,                      SIMDE_FLOAT16_VALUE(    -2.500) },
+         SIMDE_FLOAT16_VALUE(     1.500) },
+    { {  SIMDE_FLOAT16_VALUE(    -3.500),  SIMDE_NANHF,                      SIMDE_NANHF,                      SIMDE_NANHF },
+         SIMDE_FLOAT16_VALUE(    -3.500) },
+    { {  SIMDE_NANHF,                      SIMDE_INFINITYHF,                 SIMDE_NANHF,                      SIMDE_NANHF },
+         SIMDE_INFINITYHF },
+    { {  SIMDE_NANHF,                      SIMDE_NINFINITYHF,                SIMDE_NANHF,                      SIMDE_NANHF },
+         SIMDE_NINFINITYHF },
+    #endif
     { {  SIMDE_FLOAT16_VALUE(    -3.738),  SIMDE_FLOAT16_VALUE(     1.455),  SIMDE_FLOAT16_VALUE(    14.120),  SIMDE_FLOAT16_VALUE(    10.392) },
          SIMDE_FLOAT16_VALUE(    14.120) },
     { {  SIMDE_FLOAT16_VALUE(   -28.221),  SIMDE_FLOAT16_VALUE(   -24.836),  SIMDE_FLOAT16_VALUE(     1.975),  SIMDE_FLOAT16_VALUE(    15.527) },
@@ -61,6 +71,14 @@ test_simde_vmaxnmv_f16 (SIMDE_MUNIT_TEST_ARGS) {
     simde_assert_equal_f16(r, test_vec[i].r, 1);
   }
 
+  #if !defined(SIMDE_FAST_NANS)
+  {
+    simde_float16_t all_nan[4] = { SIMDE_NANHF, SIMDE_NANHF, SIMDE_NANHF, SIMDE_NANHF };
+    simde_float16_t r = simde_vmaxnmv_f16(simde_vld1_f16(all_nan));
+    simde_assert_equal_f16(SIMDE_NANHF, r, 1);
+  }
+  #endif
+
   return 0;
 
 #else
@@ -83,6 +101,17 @@ test_simde_vmaxnmvq_f16 (SIMDE_MUNIT_TEST_ARGS) {
     simde_float16_t a[8];
     simde_float16_t r;
   } test_vec[] = {
+    #if !defined(SIMDE_FAST_NANS)
+    { {  SIMDE_NANHF,                      SIMDE_FLOAT16_VALUE(     1.500),  SIMDE_NANHF,                      SIMDE_FLOAT16_VALUE(    -2.500),
+         SIMDE_NANHF,                      SIMDE_NANHF,                      SIMDE_NANHF,                      SIMDE_NANHF },
+         SIMDE_FLOAT16_VALUE(     1.500) },
+    { {  SIMDE_NANHF,                      SIMDE_INFINITYHF,                 SIMDE_NANHF,                      SIMDE_NANHF,
+         SIMDE_NANHF,                      SIMDE_NANHF,                      SIMDE_NANHF,                      SIMDE_NANHF },
+         SIMDE_INFINITYHF },
+    { {  SIMDE_NANHF,                      SIMDE_NINFINITYHF,                SIMDE_NANHF,                      SIMDE_NANHF,
+         SIMDE_NANHF,                      SIMDE_NANHF,                      SIMDE_NANHF,                      SIMDE_NANHF },
+         SIMDE_NINFINITYHF },
+    #endif
     { {  SIMDE_FLOAT16_VALUE(   -27.209),  SIMDE_FLOAT16_VALUE(    27.139),  SIMDE_FLOAT16_VALUE(    -8.487),  SIMDE_FLOAT16_VALUE(    29.647),
          SIMDE_FLOAT16_VALUE(     4.093),  SIMDE_FLOAT16_VALUE(   -12.946),  SIMDE_FLOAT16_VALUE(    19.678),  SIMDE_FLOAT16_VALUE(   -17.130) },
          SIMDE_FLOAT16_VALUE(    29.647) },
@@ -116,6 +145,17 @@ test_simde_vmaxnmvq_f16 (SIMDE_MUNIT_TEST_ARGS) {
     simde_assert_equal_f16(r, test_vec[i].r, 1);
   }
 
+  #if !defined(SIMDE_FAST_NANS)
+  {
+    simde_float16_t all_nan[8] = {
+      SIMDE_NANHF, SIMDE_NANHF, SIMDE_NANHF, SIMDE_NANHF,
+      SIMDE_NANHF, SIMDE_NANHF, SIMDE_NANHF, SIMDE_NANHF
+    };
+    simde_float16_t r = simde_vmaxnmvq_f16(simde_vld1q_f16(all_nan));
+    simde_assert_equal_f16(SIMDE_NANHF, r, 1);
+  }
+  #endif
+
   return 0;
 
 #else
@@ -138,6 +178,16 @@ test_simde_vmaxnmv_f32 (SIMDE_MUNIT_TEST_ARGS) {
     simde_float32_t a[2];
     simde_float32_t r;
   } test_vec[] = {
+    #if !defined(SIMDE_FAST_NANS)
+    { {            SIMDE_MATH_NANF, SIMDE_FLOAT32_C(     5.00) },
+      SIMDE_FLOAT32_C(     5.00) },
+    { { SIMDE_FLOAT32_C(    -3.50),            SIMDE_MATH_NANF },
+      SIMDE_FLOAT32_C(    -3.50) },
+    { {            SIMDE_MATH_NANF,       SIMDE_MATH_INFINITYF },
+      SIMDE_MATH_INFINITYF },
+    { {            SIMDE_MATH_NANF,      -SIMDE_MATH_INFINITYF },
+      -SIMDE_MATH_INFINITYF },
+    #endif
     { { SIMDE_FLOAT32_C(   498.24), SIMDE_FLOAT32_C(   700.18) },
       SIMDE_FLOAT32_C(   700.18) },
     { { SIMDE_FLOAT32_C(  -550.14), SIMDE_FLOAT32_C(  -372.82) },
@@ -163,6 +213,14 @@ test_simde_vmaxnmv_f32 (SIMDE_MUNIT_TEST_ARGS) {
     simde_assert_equal_f32(r, test_vec[i].r, 1);
   }
 
+  #if !defined(SIMDE_FAST_NANS)
+  {
+    static const simde_float32_t all_nan[2] = { SIMDE_MATH_NANF, SIMDE_MATH_NANF };
+    simde_float32_t r = simde_vmaxnmv_f32(simde_vld1_f32(all_nan));
+    simde_assert_equal_f32(SIMDE_MATH_NANF, r, 1);
+  }
+  #endif
+
   return 0;
 
 #else
@@ -185,6 +243,14 @@ test_simde_vmaxnmvq_f32 (SIMDE_MUNIT_TEST_ARGS) {
     simde_float32_t a[4];
     simde_float32_t r;
   } test_vec[] = {
+    #if !defined(SIMDE_FAST_NANS)
+    { {             SIMDE_MATH_NANF,  SIMDE_FLOAT32_C(     5.000),             SIMDE_MATH_NANF, -SIMDE_FLOAT32_C(     2.000) },
+         SIMDE_FLOAT32_C(     5.000) },
+    { {             SIMDE_MATH_NANF,        SIMDE_MATH_INFINITYF,             SIMDE_MATH_NANF,             SIMDE_MATH_NANF },
+         SIMDE_MATH_INFINITYF },
+    { {             SIMDE_MATH_NANF,       -SIMDE_MATH_INFINITYF,             SIMDE_MATH_NANF,             SIMDE_MATH_NANF },
+        -SIMDE_MATH_INFINITYF },
+    #endif
     { { -SIMDE_FLOAT32_C(   671.249), -SIMDE_FLOAT32_C(   225.504),  SIMDE_FLOAT32_C(   807.316), -SIMDE_FLOAT32_C(   192.920) },
          SIMDE_FLOAT32_C(   807.316) },
     { { -SIMDE_FLOAT32_C(   590.028),  SIMDE_FLOAT32_C(   562.163),  SIMDE_FLOAT32_C(   209.177),  SIMDE_FLOAT32_C(   120.910) },
@@ -210,6 +276,16 @@ test_simde_vmaxnmvq_f32 (SIMDE_MUNIT_TEST_ARGS) {
     simde_assert_equal_f32(r, test_vec[i].r, 1);
   }
 
+  #if !defined(SIMDE_FAST_NANS)
+  {
+    static const simde_float32_t all_nan[4] = {
+      SIMDE_MATH_NANF, SIMDE_MATH_NANF, SIMDE_MATH_NANF, SIMDE_MATH_NANF
+    };
+    simde_float32_t r = simde_vmaxnmvq_f32(simde_vld1q_f32(all_nan));
+    simde_assert_equal_f32(SIMDE_MATH_NANF, r, 1);
+  }
+  #endif
+
   return 0;
 
 #else
@@ -232,6 +308,16 @@ test_simde_vmaxnmvq_f64 (SIMDE_MUNIT_TEST_ARGS) {
     simde_float64_t a[2];
     simde_float64_t r;
   } test_vec[] = {
+    #if !defined(SIMDE_FAST_NANS)
+    { {              SIMDE_MATH_NAN,  SIMDE_FLOAT64_C(     5.000) },
+         SIMDE_FLOAT64_C(     5.000) },
+    { { -SIMDE_FLOAT64_C(     3.500),              SIMDE_MATH_NAN },
+        -SIMDE_FLOAT64_C(     3.500) },
+    { {              SIMDE_MATH_NAN,         SIMDE_MATH_INFINITY },
+         SIMDE_MATH_INFINITY },
+    { {              SIMDE_MATH_NAN,        -SIMDE_MATH_INFINITY },
+        -SIMDE_MATH_INFINITY },
+    #endif
     { {  SIMDE_FLOAT64_C( 13634.109), -SIMDE_FLOAT64_C( 47458.680) },
          SIMDE_FLOAT64_C( 13634.109) },
     { {  SIMDE_FLOAT64_C( 53863.078),  SIMDE_FLOAT64_C( 59461.031) },
@@ -256,6 +342,14 @@ test_simde_vmaxnmvq_f64 (SIMDE_MUNIT_TEST_ARGS) {
 
     simde_assert_equal_f64(r, test_vec[i].r, 1);
   }
+
+  #if !defined(SIMDE_FAST_NANS)
+  {
+    static const simde_float64_t all_nan[2] = { SIMDE_MATH_NAN, SIMDE_MATH_NAN };
+    simde_float64_t r = simde_vmaxnmvq_f64(simde_vld1q_f64(all_nan));
+    simde_assert_equal_f64(SIMDE_MATH_NAN, r, 1);
+  }
+  #endif
 
   return 0;
 
