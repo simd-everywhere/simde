@@ -45,15 +45,22 @@ simde_vmaxnmv_f32(simde_float32x2_t a) {
   #else
     simde_float32x2_private a_ = simde_float32x2_to_private(a);
 
-    r = -SIMDE_MATH_INFINITYF;
     #if defined(SIMDE_RISCV_V_NATIVE)
-      r = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredmax_vs_f32m1_f32m1(a_.sv64, \
-        __riscv_vfmv_v_f_f32m1(r, 2), 2));
+      r = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredmax_vs_f32m1_f32m1(a_.sv64,
+        __riscv_vfmv_s_f_f32m1(SIMDE_MATH_NANF, 1), 2));
     #else
-      SIMDE_VECTORIZE_REDUCTION(max:r)
-      for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
-        r = a_.values[i] > r ? a_.values[i] : r;
-      }
+      #if defined(SIMDE_FAST_NANS)
+        r = -SIMDE_MATH_INFINITYF;
+        SIMDE_VECTORIZE_REDUCTION(max:r)
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          r = a_.values[i] > r ? a_.values[i] : r;
+        }
+      #else
+        r = SIMDE_MATH_NANF;
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          r = (a_.values[i] > r) ? a_.values[i] : ((a_.values[i] <= r) ? r : ((r == r) ? r : a_.values[i]));
+        }
+      #endif
     #endif
   #endif
 
@@ -74,18 +81,24 @@ simde_vmaxnmvq_f32(simde_float32x4_t a) {
   #else
     simde_float32x4_private a_ = simde_float32x4_to_private(a);
 
-    r = -SIMDE_MATH_INFINITYF;
     #if defined(SIMDE_RISCV_V_NATIVE)
-      r = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredmax_vs_f32m1_f32m1(a_.sv128, \
-        __riscv_vfmv_v_f_f32m1(r, 4), 4));
+      r = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredmax_vs_f32m1_f32m1(a_.sv128,
+        __riscv_vfmv_s_f_f32m1(SIMDE_MATH_NANF, 1), 4));
     #elif defined(SIMDE_VECTOR_SUBSCRIPT_OPS) && HEDLEY_HAS_BUILTIN(__builtin_reduce_max)
-      simde_float32_t rst = __builtin_reduce_max(a_.values);
-      r = (rst > r) ? rst : r;
+      r = __builtin_reduce_max(a_.values);
     #else
-      SIMDE_VECTORIZE_REDUCTION(max:r)
-      for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
-        r = a_.values[i] > r ? a_.values[i] : r;
-      }
+      #if defined(SIMDE_FAST_NANS)
+        r = -SIMDE_MATH_INFINITYF;
+        SIMDE_VECTORIZE_REDUCTION(max:r)
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          r = a_.values[i] > r ? a_.values[i] : r;
+        }
+      #else
+        r = SIMDE_MATH_NANF;
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          r = (a_.values[i] > r) ? a_.values[i] : ((a_.values[i] <= r) ? r : ((r == r) ? r : a_.values[i]));
+        }
+      #endif
     #endif
   #endif
 
@@ -106,15 +119,22 @@ simde_vmaxnmvq_f64(simde_float64x2_t a) {
   #else
     simde_float64x2_private a_ = simde_float64x2_to_private(a);
 
-    r = -SIMDE_MATH_INFINITY;
     #if defined(SIMDE_RISCV_V_NATIVE)
-      r = __riscv_vfmv_f_s_f64m1_f64(__riscv_vfredmax_vs_f64m1_f64m1(a_.sv128, \
-        __riscv_vfmv_v_f_f64m1(r, 2), 2));
+      r = __riscv_vfmv_f_s_f64m1_f64(__riscv_vfredmax_vs_f64m1_f64m1(a_.sv128,
+        __riscv_vfmv_s_f_f64m1(SIMDE_MATH_NAN, 1), 2));
     #else
-      SIMDE_VECTORIZE_REDUCTION(max:r)
-      for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
-        r = a_.values[i] > r ? a_.values[i] : r;
-      }
+      #if defined(SIMDE_FAST_NANS)
+        r = -SIMDE_MATH_INFINITY;
+        SIMDE_VECTORIZE_REDUCTION(max:r)
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          r = a_.values[i] > r ? a_.values[i] : r;
+        }
+      #else
+        r = SIMDE_MATH_NAN;
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          r = (a_.values[i] > r) ? a_.values[i] : ((a_.values[i] <= r) ? r : ((r == r) ? r : a_.values[i]));
+        }
+      #endif
     #endif
   #endif
 
@@ -134,23 +154,23 @@ simde_vmaxnmv_f16(simde_float16x4_t a) {
     simde_float16x4_private a_ = simde_float16x4_to_private(a);
 
     #if defined(SIMDE_RISCV_V_NATIVE) && defined(SIMDE_ARCH_RISCV_ZVFH)
-      return __riscv_vfmv_f_s_f16m1_f16(__riscv_vfredmax_vs_f16m1_f16m1(a_.sv64, \
-        __riscv_vfmv_v_f_f16m1(SIMDE_NINFINITYHF, 4), 4));
+      return __riscv_vfmv_f_s_f16m1_f16(__riscv_vfredmax_vs_f16m1_f16m1(a_.sv64,
+        __riscv_vfmv_s_f_f16m1(HEDLEY_STATIC_CAST(simde_float16_t, SIMDE_NANHF), 1), 4));
     #else
-      simde_float32_t r_ = simde_float16_to_float32(SIMDE_NINFINITYHF);
       #if defined(SIMDE_FAST_NANS)
+        simde_float32_t r_ = simde_float16_to_float32(SIMDE_NINFINITYHF);
         SIMDE_VECTORIZE_REDUCTION(max:r_)
-      #else
-        SIMDE_VECTORIZE
-      #endif
-      for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
-        simde_float32_t tmp_a = simde_float16_to_float32(a_.values[i]);
-        #if defined(SIMDE_FAST_NANS)
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          simde_float32_t tmp_a = simde_float16_to_float32(a_.values[i]);
           r_ = tmp_a > r_ ? tmp_a : r_;
-        #else
-          r_ = (tmp_a > r_) ? tmp_a : ((tmp_a <= r_) ? r_ : ((tmp_a == tmp_a) ? r_ : tmp_a));
-        #endif
-      }
+        }
+      #else
+        simde_float32_t r_ = SIMDE_MATH_NANF;
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          simde_float32_t tmp_a = simde_float16_to_float32(a_.values[i]);
+          r_ = (tmp_a > r_) ? tmp_a : ((tmp_a <= r_) ? r_ : ((r_ == r_) ? r_ : tmp_a));
+        }
+      #endif
       return simde_float16_from_float32(r_);
     #endif
   #endif
@@ -170,23 +190,23 @@ simde_vmaxnmvq_f16(simde_float16x8_t a) {
     simde_float16x8_private a_ = simde_float16x8_to_private(a);
 
     #if defined(SIMDE_RISCV_V_NATIVE) && defined(SIMDE_ARCH_RISCV_ZVFH)
-      return __riscv_vfmv_f_s_f16m1_f16(__riscv_vfredmax_vs_f16m1_f16m1(a_.sv128, \
-        __riscv_vfmv_v_f_f16m1(SIMDE_NINFINITYHF, 8), 8));
+      return __riscv_vfmv_f_s_f16m1_f16(__riscv_vfredmax_vs_f16m1_f16m1(a_.sv128,
+        __riscv_vfmv_s_f_f16m1(HEDLEY_STATIC_CAST(simde_float16_t, SIMDE_NANHF), 1), 8));
     #else
-      simde_float32_t r_ = simde_float16_to_float32(SIMDE_NINFINITYHF);
       #if defined(SIMDE_FAST_NANS)
+        simde_float32_t r_ = simde_float16_to_float32(SIMDE_NINFINITYHF);
         SIMDE_VECTORIZE_REDUCTION(max:r_)
-      #else
-        SIMDE_VECTORIZE
-      #endif
-      for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
-        simde_float32_t tmp_a = simde_float16_to_float32(a_.values[i]);
-        #if defined(SIMDE_FAST_NANS)
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          simde_float32_t tmp_a = simde_float16_to_float32(a_.values[i]);
           r_ = tmp_a > r_ ? tmp_a : r_;
-        #else
-          r_ = (tmp_a > r_) ? tmp_a : ((tmp_a <= r_) ? r_ : ((tmp_a == tmp_a) ? r_ : tmp_a));
-        #endif
-      }
+        }
+      #else
+        simde_float32_t r_ = SIMDE_MATH_NANF;
+        for (size_t i = 0 ; i < (sizeof(a_.values) / sizeof(a_.values[0])) ; i++) {
+          simde_float32_t tmp_a = simde_float16_to_float32(a_.values[i]);
+          r_ = (tmp_a > r_) ? tmp_a : ((tmp_a <= r_) ? r_ : ((r_ == r_) ? r_ : tmp_a));
+        }
+      #endif
       return simde_float16_from_float32(r_);
     #endif
   #endif
